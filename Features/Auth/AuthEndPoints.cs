@@ -84,7 +84,7 @@ public static class AuthEndPoints
             return Results.Ok(ApiResponse<object>.Fail(ApiCode.InvalidCredentials));
         }
         
-        //登录成功
+        //登录成功，返回账号ID和用户名，token身份令牌
         return Results.Ok(
             ApiResponse<LoginResponse>.Success(new LoginResponse
             {

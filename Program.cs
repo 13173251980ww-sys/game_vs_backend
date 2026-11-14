@@ -1,6 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using game_vs_backend.Features.Auth;
 using game_vs_backend.Common.Exceptions;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using game_vs_backend.Features.Rooms;
 
 namespace game_vs_backend;
 
@@ -14,6 +17,28 @@ public class Program
 
         builder.Services.AddDbContext<GameDbContext>(options =>
             options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+        
+        var jwt = builder.Configuration.GetSection("Jwt");
+        var signingKey = jwt["SigningKey"]
+                         ?? throw new InvalidOperationException("缺少 Jwt:SigningKey 配置");
+
+        builder.Services
+            .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+            {
+                options.MapInboundClaims = false;
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Convert.FromBase64String(signingKey)),
+                    ValidateIssuer = true,
+                    ValidIssuer = jwt["Issuer"],
+                    ValidateAudience = true,
+                    ValidAudience = jwt["Audience"],
+                    ValidateLifetime = true
+                };
+            });
         
         // Add services to the container.
         builder.Services.AddAuthorization();
@@ -34,12 +59,15 @@ public class Program
             app.UseSwagger();
             app.UseSwaggerUI();
         }
-
+        
         app.UseHttpsRedirection();
 
+        app.UseAuthentication();
         app.UseAuthorization();
-        
+
         app.MapAuthEndpoints();
+        app.MapRoomEndpoints();
+
         app.Run();
     }
 }

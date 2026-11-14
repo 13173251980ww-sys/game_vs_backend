@@ -16,4 +16,6 @@ public class GameDbContext : DbContext
         account.Property(a => a.Username).HasMaxLength(8);
         account.HasIndex(a => a.Username).IsUnique();
     }
+    
+    
 }

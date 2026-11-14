@@ -14,6 +14,7 @@ public class ApiResponse<T> where T : class
             ApiCode.InvalidPassword => ("10002", "密码字符长度必须在 15 到 20 之间"),
             ApiCode.UsernameAlreadyExists => ("10003", "用户名已存在"),
             ApiCode.InvalidCredentials => ("10004", "用户名或密码错误"),
+            ApiCode.Unauthorized => ("10005", "登录状态无效，请重新登录"),
             ApiCode.InternalError => ("90000", "服务器暂时无法处理请求")
         };
 

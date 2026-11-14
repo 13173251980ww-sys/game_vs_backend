@@ -1,3 +1,14 @@
 @game_vs_backend_HostAddress = http://localhost:5094
 
 ###
+POST http://localhost:5094/api/rooms
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk0NjU4MjY1LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.7bKziJRC8P3J9RTpWSRcEJJATkGrvZZ3JMC_-blVOVw
+Content-Type: application/json
+
+{
+  "roomName": "练习房"
+}
+
+###
+GET http://localhost:5094/api/rooms
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk0NjU4MjY1LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.7bKziJRC8P3J9RTpWSRcEJJATkGrvZZ3JMC_-blVOVw
