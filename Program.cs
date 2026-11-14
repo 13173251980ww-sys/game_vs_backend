@@ -24,6 +24,7 @@ public class Program
         
         builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
         builder.Services.AddProblemDetails();
+        builder.Services.AddScoped<JwtTokenService>();
         var app = builder.Build();
         app.UseExceptionHandler();
         

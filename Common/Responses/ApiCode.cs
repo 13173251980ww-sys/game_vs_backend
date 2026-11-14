@@ -6,5 +6,6 @@ public enum ApiCode
     InvalidUsername,
     InvalidPassword,
     UsernameAlreadyExists,
-    InternalError
+    InternalError,
+    InvalidCredentials
 }

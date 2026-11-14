@@ -1,6 +1,3 @@
 @game_vs_backend_HostAddress = http://localhost:5094
 
-GET {{game_vs_backend_HostAddress}}/weatherforecast/
-Accept: application/json
-
 ###
