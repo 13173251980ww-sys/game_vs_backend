@@ -9,5 +9,7 @@ public enum ApiCode
     InvalidCredentials,
     Unauthorized,
     RoomNotFound,
-    RoomFull
+    RoomFull,
+    GachaPoolExhausted,
+    InsufficientCoins
 }

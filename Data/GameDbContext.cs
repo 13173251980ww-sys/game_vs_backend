@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using game_vs_backend.Features.Auth;
+using game_vs_backend.Features.Character;
 using game_vs_backend.Features.Rooms;
 
 public class GameDbContext : DbContext
@@ -9,6 +10,7 @@ public class GameDbContext : DbContext
     public DbSet<Account> Accounts => Set<Account>();
     public DbSet<Room> Rooms => Set<Room>();
     public DbSet<RoomMember> RoomMembers => Set<RoomMember>();
+    public DbSet<PlayerCharacter> PlayerCharacters => Set<PlayerCharacter>();
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -47,5 +49,18 @@ public class GameDbContext : DbContext
             .WithMany()
             .HasForeignKey(m => m.AccountId)
             .OnDelete(DeleteBehavior.Restrict);
+        
+        var playerCharacter = modelBuilder.Entity<PlayerCharacter>();
+
+        playerCharacter.ToTable("Characters");
+        
+        //同一账号可以拥有多个角色，同一角色也可以被多个账号拥有
+        playerCharacter.HasKey(x => new { x.AccountId, x.CharacterId });
+
+        //每条拥有记录都属于一个有效的账号
+        playerCharacter.HasOne<Account>()
+            .WithMany()
+            .HasForeignKey(x => x.AccountId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

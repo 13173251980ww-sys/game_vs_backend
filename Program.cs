@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using game_vs_backend.Features.Auth;
 using game_vs_backend.Common.Exceptions;
+using game_vs_backend.Features.Gacha;
 using game_vs_backend.Features.Room;
 using game_vs_backend.Features.Wallet;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -26,6 +27,7 @@ public class Program
         var jwt = builder.Configuration.GetSection("Jwt");
         var signingKey = jwt["SigningKey"]
                          ?? throw new InvalidOperationException("缺少 Jwt:SigningKey 配置");
+        builder.Services.Configure<GachaOptions>(builder.Configuration.GetSection("Gacha"));
 
         builder.Services
             .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -74,6 +76,7 @@ public class Program
         app.MapAuthEndpoints();
         app.MapRoomEndpoints();
         app.MapWalletEndpoints();
+        app.MapGachaEndpoints();
 
         app.Run();
     }
