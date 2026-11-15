@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using game_vs_backend.Features.Auth;
 using game_vs_backend.Common.Exceptions;
 using game_vs_backend.Features.Room;
+using game_vs_backend.Features.Wallet;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
@@ -54,6 +55,7 @@ public class Program
         builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
         builder.Services.AddProblemDetails();
         builder.Services.AddScoped<JwtTokenService>();
+        
         var app = builder.Build();
         app.UseExceptionHandler();
         
@@ -71,6 +73,7 @@ public class Program
 
         app.MapAuthEndpoints();
         app.MapRoomEndpoints();
+        app.MapWalletEndpoints();
 
         app.Run();
     }

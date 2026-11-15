@@ -20,3 +20,11 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwI
 ###
 POST http://localhost:5094/api/rooms/1/leave
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwIjoxNzk0NzMxODk0LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.HD2SzP92YWlT83vVZV6I9Fnt3vo4gLZLaCierfe_LiM
+
+###
+GET http://localhost:5094/api/wallet
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk0NzM3Mzg3LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.-NL07Eo5guSr-XqqbpD7H_oIMUMcNjgwXtxQsyhuZlE
+
+###
+POST http://localhost:5094/api/wallet
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk0NzM4MTc4LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.73e71tj0sRuDpVFu6_gc32I4BZlmgvyEsHYEGg4gX2E
