@@ -2,7 +2,7 @@
 
 ###
 POST http://localhost:5094/api/rooms
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk0NjU4MjY1LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.7bKziJRC8P3J9RTpWSRcEJJATkGrvZZ3JMC_-blVOVw
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk0NzI0NTY3LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.1YdIhXnqXksXr6q4nMqVAsobX8_dVH9Ou-qMMhZqJE8
 Content-Type: application/json
 
 {
@@ -11,4 +11,9 @@ Content-Type: application/json
 
 ###
 GET http://localhost:5094/api/rooms
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk0NjU4MjY1LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.7bKziJRC8P3J9RTpWSRcEJJATkGrvZZ3JMC_-blVOVw
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk0NzI0NTY3LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.1YdIhXnqXksXr6q4nMqVAsobX8_dVH9Ou-qMMhZqJE8
+
+
+###
+POST http://localhost:5094/api/rooms/1/join
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwIjoxNzk0NzI0NjQ2LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.wahCOLBKtaVVuF93ZXGhv2tkM-k2vii4lyaphvqaOPM

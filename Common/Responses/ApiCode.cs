@@ -2,11 +2,12 @@
 
 public enum ApiCode
 {
-    Ok,
     InvalidUsername,
     InvalidPassword,
     UsernameAlreadyExists,
     InternalError,
     InvalidCredentials,
-    Unauthorized
+    Unauthorized,
+    RoomNotFound,
+    RoomFull
 }

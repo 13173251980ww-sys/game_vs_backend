@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using game_vs_backend.Features.Auth;
 using game_vs_backend.Common.Exceptions;
+using game_vs_backend.Features.Room;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
-using game_vs_backend.Features.Rooms;
 
 namespace game_vs_backend;
 
