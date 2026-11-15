@@ -15,8 +15,12 @@ public class Program
         
         var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
+        var timer = System.Diagnostics.Stopwatch.StartNew();
+        var serverVersion = ServerVersion.AutoDetect(connectionString);
+        Console.WriteLine($"MySQL 版本探测耗时 {timer.ElapsedMilliseconds}ms");
+
         builder.Services.AddDbContext<GameDbContext>(options =>
-            options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+            options.UseMySql(connectionString, serverVersion));
         
         var jwt = builder.Configuration.GetSection("Jwt");
         var signingKey = jwt["SigningKey"]

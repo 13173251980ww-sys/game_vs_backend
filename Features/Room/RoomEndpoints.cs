@@ -18,6 +18,9 @@ public static class RoomEndpoints
         
         app.MapPost("/api/rooms/{roomId:int}/join", JoinRoom)
             .RequireAuthorization();
+        
+        app.MapPost("/api/rooms/{roomId:int}/leave", LeaveRoom)
+            .RequireAuthorization();
     }
     
     private static async Task<IResult> CreateRoom(
@@ -45,10 +48,11 @@ public static class RoomEndpoints
         //读取请求中的房间名
         var roomName = request?.RoomName?.Trim();
 
-        //如果没有设置房间名，就用玩家的名字做房间名
+        //如果没有设置房间名，则使用默认房间名
         if (string.IsNullOrEmpty(roomName))
         {
-            roomName = $"{account.Username}的房间";
+            var suffix = Guid.NewGuid().ToString("N")[..4].ToUpperInvariant();
+            roomName = $"对战房间-{suffix}";
         }
         
         // 创建房间，Id 由数据库自动生成。
@@ -193,5 +197,87 @@ public static class RoomEndpoints
 
         return Results.Ok(
             ApiResponse<JoinRoomResponse>.Success(response));
+    }
+    
+    private static async Task<IResult> LeaveRoom(
+        int roomId,
+        ClaimsPrincipal user,
+        GameDbContext db)
+    {
+        //从JWT令牌中获取玩家ID
+        if (!int.TryParse(user.FindFirst("sub")?.Value, out var accountId))
+        {
+            return Results.Ok(
+                ApiResponse<LeaveRoomResponse>.Fail(ApiCode.Unauthorized));
+        }
+        //开启事务
+        await using var transaction = await db.Database
+            .BeginTransactionAsync(IsolationLevel.ReadCommitted);
+
+        //找到当前要退出的房间
+        var rooms = await db.Rooms
+            .FromSqlInterpolated(
+                $"SELECT * FROM `rooms` WHERE `Id` = {roomId} FOR UPDATE")
+            .ToListAsync();
+
+        var room = rooms.SingleOrDefault();
+
+        if (room is null)
+        {
+            return Results.Ok(
+                ApiResponse<LeaveRoomResponse>.Fail(ApiCode.RoomNotFound));
+        }
+
+        //找到当前要退出的玩家
+        var member = await db.RoomMembers.SingleOrDefaultAsync(
+            m => m.RoomId == roomId && m.AccountId == accountId);
+
+        if (member is null)
+        {
+            await transaction.CommitAsync();
+
+            return Results.Ok(
+                ApiResponse<LeaveRoomResponse>.Success(new LeaveRoomResponse
+                {
+                    RoomId = roomId,
+                    RoomDeleted = false
+                }));
+        }
+        
+        db.RoomMembers.Remove(member);
+        
+        bool roomDeleted = false;
+        
+        if (room.OwnerId == accountId)
+        {
+            //房主退出时，从其余成员中选出账号 ID 最小的玩家接任
+            var nextOwner = await db.RoomMembers
+                .Where(m => m.RoomId == roomId && m.AccountId != accountId)
+                .OrderBy(m => m.AccountId)
+                .FirstOrDefaultAsync();
+
+            //没有其他成员,就解散房间
+            if (nextOwner is null)
+            {
+                db.Rooms.Remove(room);
+                roomDeleted = true;
+            }
+            else
+            {
+                room.OwnerId = nextOwner.AccountId;
+            }
+        }
+
+        
+        await db.SaveChangesAsync();
+        //提交事务
+        await transaction.CommitAsync();
+
+        return Results.Ok(
+            ApiResponse<LeaveRoomResponse>.Success(new LeaveRoomResponse
+            {
+                RoomId = roomId,
+                RoomDeleted = roomDeleted
+            }));
     }
 }
