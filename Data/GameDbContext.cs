@@ -62,5 +62,8 @@ public class GameDbContext : DbContext
             .WithMany()
             .HasForeignKey(x => x.AccountId)
             .OnDelete(DeleteBehavior.Cascade);
+        
+        playerCharacter.Property(x => x.Quantity)
+            .HasDefaultValue(1);
     }
 }

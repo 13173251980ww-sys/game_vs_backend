@@ -60,9 +60,14 @@ namespace game_vs_backend.Data.Migrations
                     b.Property<DateTime>("AcquiredAtUtc")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<int>("Quantity")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
                     b.HasKey("AccountId", "CharacterId");
 
-                    b.ToTable("Characters");
+                    b.ToTable("Characters", (string)null);
                 });
 
             modelBuilder.Entity("game_vs_backend.Features.Rooms.Room", b =>

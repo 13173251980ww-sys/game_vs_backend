@@ -32,3 +32,11 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwI
 ###
 POST http://localhost:5094/api/gacha/draw
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk0NzQ3NDMxLCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.CqaqJd6o2cqXSl7VsU3p87tyLYQ4KVyAHfWqCg2o-Jo
+
+###
+GET http://localhost:5094/api/characters/owned
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk0ODIzMDg2LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.zbryPBoR6V-buFitN04jxq3Nlm6bptit-dh7_3b8fYA
+
+###
+GET http://localhost:5094/api/characters/count
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk0ODIzMDg2LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.zbryPBoR6V-buFitN04jxq3Nlm6bptit-dh7_3b8fYA

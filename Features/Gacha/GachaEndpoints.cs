@@ -29,7 +29,10 @@ public static class GachaEndpoints
         //获取卡池配置
         var pool = options.Value;
         
-        if (pool.DrawCost <= 0 || pool.CharacterIds is not { Length: > 0 })
+        if (pool.DrawCost <= 0 ||
+            pool.CharacterIds is not { Length: > 0 } ||
+            pool.FallbackCharacterId <= 0 ||
+            pool.CharacterIds.Contains(pool.FallbackCharacterId))
         {
             return Results.Ok(
                 ApiResponse<GachaDrawResponse>.Fail(ApiCode.InternalError));
@@ -59,36 +62,42 @@ public static class GachaEndpoints
             .ToArrayAsync();
         //排除已拥有的角色
         var availableIds = pool.CharacterIds.Except(ownedIds).ToArray();
-
-        //检查角色是否都已拥有
-        if (availableIds.Length == 0)
-        {
-            return Results.Ok(
-                ApiResponse<GachaDrawResponse>.Fail(ApiCode.GachaPoolExhausted));
-        }
-
-        //检查抽卡金币是否充足
+        
         if (account.Coins < pool.DrawCost)
         {
             return Results.Ok(
                 ApiResponse<GachaDrawResponse>.Fail(ApiCode.InsufficientCoins));
         }
-        
-        //等概率抽取角色
-        var characterId = availableIds[Random.Shared.Next(availableIds.Length)];
-        
-        //扣费
-        account.Coins -= pool.DrawCost;
-        
-        db.PlayerCharacters.Add(new PlayerCharacter
+
+        //还有未拥有的正式角色就随机抽取,集齐后固定发棍木
+        int characterId = availableIds.Length > 0
+            ? availableIds[Random.Shared.Next(availableIds.Length)]
+            : pool.FallbackCharacterId;
+
+        var ownedCharacter = await db.PlayerCharacters.SingleOrDefaultAsync(
+            character => character.AccountId == accountId &&
+                         character.CharacterId == characterId);
+
+        if (ownedCharacter is null)
         {
-            AccountId = accountId,
-            CharacterId = characterId,
-            AcquiredAtUtc = DateTime.UtcNow
-        });
+            db.PlayerCharacters.Add(new PlayerCharacter
+            {
+                AccountId = accountId,
+                CharacterId = characterId,
+                AcquiredAtUtc = DateTime.UtcNow,
+                Quantity = 1
+            });
+        }
+        else
+        {
+            ownedCharacter.Quantity += 1;
+        }
+
+        account.Coins -= pool.DrawCost;
         
         //保存数据库
         await db.SaveChangesAsync();
+        //结束事务
         await transaction.CommitAsync();
         
         return Results.Ok(
