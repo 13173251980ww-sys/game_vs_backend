@@ -40,3 +40,41 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwI
 ###
 GET http://localhost:5094/api/characters/count
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk0ODIzMDg2LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.zbryPBoR6V-buFitN04jxq3Nlm6bptit-dh7_3b8fYA
+
+###
+GET http://localhost:5094/api/friends/search?keyword=ming
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwIjoxNzk0OTA4OTA1LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.bQC0iMeGQzPvoDx6dhPurZZabRu2t7Sw4fAYeM0sP9M
+
+###
+POST http://localhost:5094/api/friends/requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwIjoxNzk0OTE2OTA0LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.kk-liAw5Pg-pJ4E6IZxfm65MMW3EMUuMsSXZWcSf160
+Content-Type: application/json
+
+{
+  "receiverId": 1
+}
+
+###
+POST http://localhost:5094/api/friends/requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk1MDA0MzM4LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.5JfFeDlI7abAkL4E0s9CCbEIDunIyfXCXijw-bozBHQ
+Content-Type: application/json
+
+{
+  "receiverId": 3
+}
+
+###
+GET http://localhost:5094/api/friends/requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwIjoxNzk1MDA0NDU1LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.Sq7QSapbSPjZ5DT8ks-UJpiSFgTExsd-7_hmi8jcjN8
+
+###
+POST http://localhost:5094/api/friends/requests/1/accept
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwIjoxNzk1MDA0NDU1LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.Sq7QSapbSPjZ5DT8ks-UJpiSFgTExsd-7_hmi8jcjN8
+
+###
+GET http://localhost:5094/api/friends
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwIjoxNzk1MDA0NDU1LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.Sq7QSapbSPjZ5DT8ks-UJpiSFgTExsd-7_hmi8jcjN8
+
+###
+GET http://localhost:5094/api/friends
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk1MDA0NTcwLCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.hFoZRKd6cq1AVvgFgWKHgHr76wIRWZPbs5cmcd4hPOc

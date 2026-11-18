@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using game_vs_backend.Features.Auth;
 using game_vs_backend.Common.Exceptions;
 using game_vs_backend.Features.Character;
+using game_vs_backend.Features.Friend;
 using game_vs_backend.Features.Gacha;
 using game_vs_backend.Features.Room;
 using game_vs_backend.Features.Wallet;
@@ -79,6 +80,7 @@ public class Program
         app.MapWalletEndpoints();
         app.MapGachaEndpoints();
         app.MapCharacterEndpoints();
+        app.MapFriendpoints();
 
         app.Run();
     }

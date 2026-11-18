@@ -11,5 +11,10 @@ public enum ApiCode
     RoomNotFound,
     RoomFull,
     GachaPoolExhausted,
-    InsufficientCoins
+    InsufficientCoins,
+    CannotAddSelf,
+    FriendTargetNotFound,
+    AlreadyFriends,
+    FriendRequestAlreadyPending,
+    FriendRequestNotPending
 }

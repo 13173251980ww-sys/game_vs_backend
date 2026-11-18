@@ -19,6 +19,11 @@ public class ApiResponse<T> where T : class
             ApiCode.RoomFull => ("20002", "房间已满"),
             ApiCode.GachaPoolExhausted => ("30001", "卡池角色已集齐"),
             ApiCode.InsufficientCoins => ("30002","金币不足，无法进行抽卡"),
+            ApiCode.CannotAddSelf => ("40001","不能添加自己为好友"),
+            ApiCode.FriendTargetNotFound =>("40002","找不到目标好友"),
+            ApiCode.AlreadyFriends=>("40003","已经与该玩家是好友了"),
+            ApiCode.FriendRequestAlreadyPending =>("40004","好友请求已发送，请等待对方回应"),
+            ApiCode.FriendRequestNotPending =>("40005","好友申请不在待处理状态"),
             ApiCode.InternalError => ("90000", "服务器暂时无法处理请求")
         };
 

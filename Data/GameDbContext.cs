@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using game_vs_backend.Features.Auth;
 using game_vs_backend.Features.Character;
+using game_vs_backend.Features.Friend;
 using game_vs_backend.Features.Rooms;
 
 public class GameDbContext : DbContext
@@ -11,6 +12,7 @@ public class GameDbContext : DbContext
     public DbSet<Room> Rooms => Set<Room>();
     public DbSet<RoomMember> RoomMembers => Set<RoomMember>();
     public DbSet<PlayerCharacter> PlayerCharacters => Set<PlayerCharacter>();
+    public DbSet<FriendRequest> FriendRequests => Set<FriendRequest>();
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -65,5 +67,20 @@ public class GameDbContext : DbContext
         
         playerCharacter.Property(x => x.Quantity)
             .HasDefaultValue(1);
+        
+        var friendRequest = modelBuilder.Entity<FriendRequest>();
+
+        friendRequest.HasKey(request => request.Id);
+
+        //发送者和接收者都必须是存在的账号
+        friendRequest.HasOne<Account>()
+            .WithMany()
+            .HasForeignKey(request => request.SenderId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        friendRequest.HasOne<Account>()
+            .WithMany()
+            .HasForeignKey(request => request.ReceiverId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }
