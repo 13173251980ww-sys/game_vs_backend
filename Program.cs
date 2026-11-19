@@ -9,6 +9,7 @@ using game_vs_backend.Features.Wallet;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using game_vs_backend.Common.Authentication;
+using game_vs_backend.Data.Interceptors;
 
 namespace game_vs_backend;
 
@@ -24,8 +25,10 @@ public class Program
         var serverVersion = ServerVersion.AutoDetect(connectionString);
         Console.WriteLine($"MySQL 版本探测耗时 {timer.ElapsedMilliseconds}ms");
 
-        builder.Services.AddDbContext<GameDbContext>(options =>
-            options.UseMySql(connectionString, serverVersion));
+        builder.Services.AddScoped<AuditSaveChangesInterceptor>();
+        builder.Services.AddDbContext<GameDbContext>((serviceProvider, options) =>
+            options.UseMySql(connectionString, serverVersion)
+                .AddInterceptors(serviceProvider.GetRequiredService<AuditSaveChangesInterceptor>()));
         
         var jwt = builder.Configuration.GetSection("Jwt");
         var signingKey = jwt["SigningKey"]

@@ -9,13 +9,13 @@ public static class RoomEndpoints
     {
         app.MapPost("/api/rooms", CreateRoom)
             .RequireAuthorization();
-        
+
         app.MapGet("/api/rooms", GetRooms)
             .RequireAuthorization();
-        
+
         app.MapPost("/api/rooms/{roomId:int}/join", JoinRoom)
             .RequireAuthorization();
-        
+
         app.MapPost("/api/rooms/{roomId:int}/leave", LeaveRoom)
             .RequireAuthorization();
     }

@@ -1,4 +1,6 @@
-﻿namespace game_vs_backend.Features.Friend;
+using game_vs_backend.Common.Interfaces;
+
+namespace game_vs_backend.Features.Friend;
 
 public enum FriendRequestStatus
 {
@@ -7,7 +9,7 @@ public enum FriendRequestStatus
     Rejected = 2
 }
 
-public class FriendRequest
+public class FriendRequest : ICreatedAt, IUpdatedAt
 {
     public int Id { get; set; }
 
@@ -17,5 +19,7 @@ public class FriendRequest
 
     public FriendRequestStatus Status { get; set; } = FriendRequestStatus.Pending;
 
-    public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+    public DateTime CreatedAtUtc { get; set; }
+
+    public DateTime UpdatedAtUtc { get; set; }
 }

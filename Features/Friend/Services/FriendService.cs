@@ -76,7 +76,7 @@ public class FriendService
                 item.Status == FriendRequestStatus.Pending))
         {
             return ApiResponse<SendFriendResponse>.Fail(
-                    ApiCode.FriendRequestAlreadyPending);
+                ApiCode.FriendRequestAlreadyPending);
         }
 
         //对方已经向当前玩家发送申请
@@ -85,7 +85,7 @@ public class FriendService
                 item.Status == FriendRequestStatus.Pending))
         {
             return ApiResponse<SendFriendResponse>.Fail(
-                    ApiCode.FriendRequestAlreadyReceived);
+                ApiCode.FriendRequestAlreadyReceived);
         }
 
         //将好友申请记录存入数据库中
@@ -136,14 +136,15 @@ public class FriendService
 
     public async Task<ApiResponse<AcceptFriendResponse>> AcceptRequestAsync(int requestId, int accountId)
     {
+        var updatedAtUtc = DateTime.UtcNow;
         //更新好友申请状态为已接受
         int updatedRows = await _db.FriendRequests
             .Where(request => request.Id == requestId &&
                               request.ReceiverId == accountId &&
                               request.Status == FriendRequestStatus.Pending)
-            .ExecuteUpdateAsync(setters => setters.SetProperty(
-                request => request.Status,
-                FriendRequestStatus.Accepted));
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(request => request.Status, FriendRequestStatus.Accepted)
+                .SetProperty(request => request.UpdatedAtUtc, updatedAtUtc));
 
         if (updatedRows == 0)
         {
@@ -155,13 +156,15 @@ public class FriendService
 
     public async Task<ApiResponse<RejectFriendResponse>> RejectRequestAsync(int requestId, int accountId)
     {
+        var updatedAtUtc = DateTime.UtcNow;
+
         int updatedRows = await _db.FriendRequests
             .Where(request => request.Id == requestId &&
                               request.ReceiverId == accountId &&
                               request.Status == FriendRequestStatus.Pending)
-            .ExecuteUpdateAsync(setters => setters.SetProperty(
-                request => request.Status,
-                FriendRequestStatus.Rejected));
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(request => request.Status, FriendRequestStatus.Rejected)
+                .SetProperty(request => request.UpdatedAtUtc, updatedAtUtc));
 
         if (updatedRows == 0)
         {

@@ -1,6 +1,8 @@
-﻿namespace game_vs_backend.Features.Rooms;
+using game_vs_backend.Common.Interfaces;
 
-public class Room
+namespace game_vs_backend.Features.Rooms;
+
+public class Room : IUpdatedAt
 {
     public int Id { get; set; }
     public string Name { get; set; } = "";
@@ -9,4 +11,6 @@ public class Room
     public List<RoomMember> Members { get; set; } = new();
     
     public int MaxPlayers { get; set; } = 2;
+
+    public DateTime UpdatedAtUtc { get; set; }
 }

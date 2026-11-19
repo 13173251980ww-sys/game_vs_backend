@@ -26,7 +26,7 @@ public class CharacterService
             .ToArrayAsync();
 
         return ApiResponse<OwnedCharactersResponse>.Success(
-                new OwnedCharactersResponse { Characters = characters });
+            new OwnedCharactersResponse { Characters = characters });
     }
 
     public async Task<ApiResponse<CharacterCountResponse>> GetCharacterCountAsync(int accountId)
@@ -43,6 +43,6 @@ public class CharacterService
             .SingleOrDefaultAsync();
 
         return ApiResponse<CharacterCountResponse>.Success(
-                count ?? new CharacterCountResponse());
+            count ?? new CharacterCountResponse());
     }
 }

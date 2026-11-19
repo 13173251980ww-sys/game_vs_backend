@@ -34,13 +34,14 @@ public class WalletService
     public async Task<ApiResponse<WalletResponse>> AddCoinsAsync(int accountId)
     {
         const int coinsToGrant = 100;
+        var updatedAtUtc = DateTime.UtcNow;
 
         //增加余额
         var updatedRows = await _db.Accounts
             .Where(account => account.Id == accountId)
-            .ExecuteUpdateAsync(setters => setters.SetProperty(
-                account => account.Coins,
-                account => account.Coins + coinsToGrant));
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(account => account.Coins, account => account.Coins + coinsToGrant)
+                .SetProperty(account => account.UpdatedAtUtc, updatedAtUtc));
 
         if (updatedRows == 0)
         {
