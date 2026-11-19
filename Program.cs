@@ -8,6 +8,7 @@ using game_vs_backend.Features.Room;
 using game_vs_backend.Features.Wallet;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using game_vs_backend.Common.Authentication;
 
 namespace game_vs_backend;
 
@@ -36,6 +37,7 @@ public class Program
             .AddJwtBearer(options =>
             {
                 options.MapInboundClaims = false;
+                options.EventsType = typeof(JwtAuthEvents);
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
                     ValidateIssuerSigningKey = true,
@@ -58,7 +60,11 @@ public class Program
         
         builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
         builder.Services.AddProblemDetails();
+        
         builder.Services.AddScoped<JwtTokenService>();
+        builder.Services.AddScoped<AuthService>();
+        builder.Services.AddScoped<CurrentUser>();
+        builder.Services.AddScoped<JwtAuthEvents>();
         
         var app = builder.Build();
         app.UseExceptionHandler();

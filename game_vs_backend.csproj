@@ -20,8 +20,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Features\Auth\Endpoints\" />
-      <Folder Include="Features\Auth\Services\" />
       <Folder Include="Features\Character\Endpoints\" />
       <Folder Include="Features\Character\Entities\" />
       <Folder Include="Features\Character\Services\" />

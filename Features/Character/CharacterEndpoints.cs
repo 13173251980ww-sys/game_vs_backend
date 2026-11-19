@@ -1,4 +1,5 @@
 ﻿using System.Security.Claims;
+using game_vs_backend.Common.Authentication;
 using game_vs_backend.Common.Responses;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,18 +11,15 @@ public static class CharacterEndpoints
     {
         app.MapGet("/api/characters/owned", GetOwnedCharacters).RequireAuthorization();
         
-        app.MapGet("/api/characters/count", GetCharacterCount)
-            .RequireAuthorization();
+        app.MapGet("/api/characters/count", GetCharacterCount).RequireAuthorization();
     }
     
-    private static async Task<IResult> GetOwnedCharacters(ClaimsPrincipal user, GameDbContext db)
+    private static async Task<IResult> GetOwnedCharacters(ClaimsPrincipal user,
+        CurrentUser currentUser,
+        GameDbContext db)
     {
         //从JWT令牌中取出账号ID
-        if (!int.TryParse(user.FindFirst("sub")?.Value, out var accountId))
-        {
-            return Results.Ok(
-                ApiResponse<OwnedCharactersResponse>.Fail(ApiCode.Unauthorized));
-        }
+        var accountId = currentUser.AccountId;
         
         //获取账号拥有的角色及数量
         var characters = await db.PlayerCharacters
