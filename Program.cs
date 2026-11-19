@@ -63,6 +63,11 @@ public class Program
         
         builder.Services.AddScoped<JwtTokenService>();
         builder.Services.AddScoped<AuthService>();
+        builder.Services.AddScoped<CharacterService>();
+        builder.Services.AddScoped<FriendService>();
+        builder.Services.AddScoped<GachaService>();
+        builder.Services.AddScoped<RoomService>();
+        builder.Services.AddScoped<WalletService>();
         builder.Services.AddScoped<CurrentUser>();
         builder.Services.AddScoped<JwtAuthEvents>();
         

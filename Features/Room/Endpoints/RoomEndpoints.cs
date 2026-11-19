@@ -1,0 +1,62 @@
+using game_vs_backend.Common.Authentication;
+using game_vs_backend.Features.Rooms;
+
+namespace game_vs_backend.Features.Room;
+
+public static class RoomEndpoints
+{
+    public static void MapRoomEndpoints(this WebApplication app)
+    {
+        app.MapPost("/api/rooms", CreateRoom)
+            .RequireAuthorization();
+        
+        app.MapGet("/api/rooms", GetRooms)
+            .RequireAuthorization();
+        
+        app.MapPost("/api/rooms/{roomId:int}/join", JoinRoom)
+            .RequireAuthorization();
+        
+        app.MapPost("/api/rooms/{roomId:int}/leave", LeaveRoom)
+            .RequireAuthorization();
+    }
+
+    private static async Task<IResult> CreateRoom(
+        CreateRoomRequest? request,
+        CurrentUser currentUser,
+        RoomService roomService)
+    {
+        var response = await roomService.CreateRoomAsync(request, currentUser.AccountId);
+
+        return response.Code == "00000"
+            ? Results.Json(response, statusCode: StatusCodes.Status201Created)
+            : Results.Ok(response);
+    }
+
+    private static async Task<IResult> GetRooms(
+        RoomService roomService)
+    {
+        var response = await roomService.GetRoomsAsync();
+
+        return Results.Ok(response);
+    }
+
+    private static async Task<IResult> JoinRoom(
+        int roomId,
+        CurrentUser currentUser,
+        RoomService roomService)
+    {
+        var response = await roomService.JoinRoomAsync(roomId, currentUser.AccountId);
+
+        return Results.Ok(response);
+    }
+
+    private static async Task<IResult> LeaveRoom(
+        int roomId,
+        CurrentUser currentUser,
+        RoomService roomService)
+    {
+        var response = await roomService.LeaveRoomAsync(roomId, currentUser.AccountId);
+
+        return Results.Ok(response);
+    }
+}

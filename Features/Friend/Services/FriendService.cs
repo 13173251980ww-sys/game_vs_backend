@@ -1,0 +1,203 @@
+using game_vs_backend.Common.Responses;
+using Microsoft.EntityFrameworkCore;
+
+namespace game_vs_backend.Features.Friend;
+
+public class FriendService
+{
+    private readonly GameDbContext _db;
+
+    public FriendService(GameDbContext db)
+    {
+        _db = db;
+    }
+
+    public async Task<ApiResponse<FriendSearchResponse>> SearchPlayersAsync(string? keyword, int accountId)
+    {
+        //模糊搜索
+        var searchText = keyword?.Trim();
+        if (string.IsNullOrEmpty(searchText))
+            return ApiResponse<FriendSearchResponse>.Success(new FriendSearchResponse());
+
+        var players = await _db.Accounts
+            .Where(account => account.Id != accountId &&
+                              account.Username.Contains(searchText))
+            .OrderBy(account => account.Username)
+            .ThenBy(account => account.Id)
+            .Take(20)
+            .Select(account => new FriendSearchItem
+            {
+                AccountId = account.Id,
+                Username = account.Username
+            })
+            .ToArrayAsync();
+
+        return ApiResponse<FriendSearchResponse>.Success(new FriendSearchResponse { Players = players });
+    }
+
+    public async Task<ApiResponse<SendFriendResponse>> SendRequestAsync(SendFriendRequest request, int senderId)
+    {
+        int receiverId = request.ReceiverId;
+        //检验发送者和接收者是否是同一个人
+        if (receiverId == senderId)
+        {
+            return ApiResponse<SendFriendResponse>.Fail(ApiCode.CannotAddSelf);
+        }
+
+        //检验接收好友申请的账号是否存在
+        bool receiverExists = receiverId > 0 && await _db.Accounts.AnyAsync(account => account.Id == receiverId);
+
+        if (!receiverExists)
+        {
+            return ApiResponse<SendFriendResponse>.Fail(ApiCode.FriendTargetNotFound);
+        }
+
+        var existingRequests = await _db.FriendRequests
+            .Where(item =>
+                (item.SenderId == senderId && item.ReceiverId == receiverId) ||
+                (item.SenderId == receiverId && item.ReceiverId == senderId))
+            .Select(item => new
+            {
+                item.SenderId,
+                item.ReceiverId,
+                item.Status
+            })
+            .ToListAsync();
+
+        if (existingRequests.Any(item =>
+                item.Status == FriendRequestStatus.Accepted))
+        {
+            return ApiResponse<SendFriendResponse>.Fail(ApiCode.AlreadyFriends);
+        }
+
+        //当前玩家已经向对方发送申请
+        if (existingRequests.Any(item =>
+                item.SenderId == senderId &&
+                item.Status == FriendRequestStatus.Pending))
+        {
+            return ApiResponse<SendFriendResponse>.Fail(
+                    ApiCode.FriendRequestAlreadyPending);
+        }
+
+        //对方已经向当前玩家发送申请
+        if (existingRequests.Any(item =>
+                item.SenderId == receiverId &&
+                item.Status == FriendRequestStatus.Pending))
+        {
+            return ApiResponse<SendFriendResponse>.Fail(
+                    ApiCode.FriendRequestAlreadyReceived);
+        }
+
+        //将好友申请记录存入数据库中
+        var friendRequest = new FriendRequest
+        {
+            SenderId = senderId,
+            ReceiverId = receiverId,
+            Status = FriendRequestStatus.Pending
+        };
+
+        _db.FriendRequests.Add(friendRequest);
+        await _db.SaveChangesAsync();
+
+        var response = new SendFriendResponse
+        {
+            RequestId = friendRequest.Id,
+            SenderId = senderId,
+            ReceiverId = receiverId
+        };
+
+        return ApiResponse<SendFriendResponse>.Success(response);
+    }
+
+    public async Task<ApiResponse<GetFriendResponse>> GetRequestsAsync(int accountId)
+    {
+        var requests = await (
+                from request in _db.FriendRequests
+                join sender in _db.Accounts on request.SenderId equals sender.Id
+                where request.ReceiverId == accountId &&
+                      request.Status == FriendRequestStatus.Pending
+                orderby request.CreatedAtUtc descending, request.Id descending
+                select new FriendRequestItem
+                {
+                    RequestId = request.Id,
+                    SenderId = request.SenderId,
+                    SenderUsername = sender.Username,
+                    CreatedAtUtc = request.CreatedAtUtc
+                })
+            .ToArrayAsync();
+
+        var response = new GetFriendResponse
+        {
+            Requests = requests
+        };
+
+        return ApiResponse<GetFriendResponse>.Success(response);
+    }
+
+    public async Task<ApiResponse<AcceptFriendResponse>> AcceptRequestAsync(int requestId, int accountId)
+    {
+        //更新好友申请状态为已接受
+        int updatedRows = await _db.FriendRequests
+            .Where(request => request.Id == requestId &&
+                              request.ReceiverId == accountId &&
+                              request.Status == FriendRequestStatus.Pending)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(
+                request => request.Status,
+                FriendRequestStatus.Accepted));
+
+        if (updatedRows == 0)
+        {
+            return ApiResponse<AcceptFriendResponse>.Fail(ApiCode.FriendRequestNotPending);
+        }
+
+        return ApiResponse<AcceptFriendResponse>.Success(new AcceptFriendResponse { RequestId = requestId });
+    }
+
+    public async Task<ApiResponse<RejectFriendResponse>> RejectRequestAsync(int requestId, int accountId)
+    {
+        int updatedRows = await _db.FriendRequests
+            .Where(request => request.Id == requestId &&
+                              request.ReceiverId == accountId &&
+                              request.Status == FriendRequestStatus.Pending)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(
+                request => request.Status,
+                FriendRequestStatus.Rejected));
+
+        if (updatedRows == 0)
+        {
+            return ApiResponse<RejectFriendResponse>.Fail(ApiCode.FriendRequestNotPending);
+        }
+
+        return ApiResponse<RejectFriendResponse>.Success(new RejectFriendResponse { RequestId = requestId });
+    }
+
+    public async Task<ApiResponse<FriendListResponse>> GetFriendsAsync(int accountId)
+    {
+        //查询已接收的请求，取出对方的好友ID
+        var friendIds = _db.FriendRequests
+            .Where(request =>
+                request.Status == FriendRequestStatus.Accepted &&
+                (request.SenderId == accountId ||
+                 request.ReceiverId == accountId))
+            .Select(request => request.SenderId == accountId
+                ? request.ReceiverId
+                : request.SenderId);
+
+        //根据好友账号ID查询账号信息
+        var friends = await _db.Accounts
+            .Where(account => friendIds.Contains(account.Id))
+            .OrderBy(account => account.Username)
+            .ThenBy(account => account.Id)
+            .Select(account => new FriendListItem
+            {
+                AccountId = account.Id,
+                Username = account.Username
+            })
+            .ToArrayAsync();
+
+        return ApiResponse<FriendListResponse>.Success(new FriendListResponse
+        {
+            Friends = friends
+        });
+    }
+}
