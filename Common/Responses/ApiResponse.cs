@@ -24,6 +24,7 @@ public class ApiResponse<T> where T : class
             ApiCode.AlreadyFriends=>("40003","已经与该玩家是好友了"),
             ApiCode.FriendRequestAlreadyPending =>("40004","好友请求已发送，请等待对方回应"),
             ApiCode.FriendRequestNotPending =>("40005","好友申请不在待处理状态"),
+            ApiCode.FriendRequestAlreadyReceived =>("40006","对方已向你发送好友申请，请前往好友申请列表处理"),
             ApiCode.InternalError => ("90000", "服务器暂时无法处理请求")
         };
 

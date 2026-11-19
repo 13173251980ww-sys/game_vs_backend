@@ -74,21 +74,43 @@ public static class FriendEndpoints
             return Results.Ok(ApiResponse<SendFriendResponse>.Fail(ApiCode.FriendTargetNotFound));
         }
         
-        var existingStatuses = await db.FriendRequests
+        var existingRequests = await db.FriendRequests
             .Where(item =>
                 (item.SenderId == senderId && item.ReceiverId == receiverId) ||
                 (item.SenderId == receiverId && item.ReceiverId == senderId))
-            .Select(item => item.Status)
+            .Select(item => new
+            {
+                item.SenderId,
+                item.ReceiverId,
+                item.Status
+            })
             .ToListAsync();
         
-        if (existingStatuses.Contains(FriendRequestStatus.Accepted))
+        if (existingRequests.Any(item =>
+                item.Status == FriendRequestStatus.Accepted))
         {
-            return Results.Ok(ApiResponse<SendFriendResponse>.Fail(ApiCode.AlreadyFriends));
+            return Results.Ok(
+                ApiResponse<SendFriendResponse>.Fail(ApiCode.AlreadyFriends));
         }
-        
-        if (existingStatuses.Contains(FriendRequestStatus.Pending))
+
+        //当前玩家已经向对方发送申请
+        if (existingRequests.Any(item =>
+                item.SenderId == senderId &&
+                item.Status == FriendRequestStatus.Pending))
         {
-            return Results.Ok(ApiResponse<SendFriendResponse>.Fail(ApiCode.FriendRequestAlreadyPending));
+            return Results.Ok(
+                ApiResponse<SendFriendResponse>.Fail(
+                    ApiCode.FriendRequestAlreadyPending));
+        }
+
+        //对方已经向当前玩家发送申请
+        if (existingRequests.Any(item =>
+                item.SenderId == receiverId &&
+                item.Status == FriendRequestStatus.Pending))
+        {
+            return Results.Ok(
+                ApiResponse<SendFriendResponse>.Fail(
+                    ApiCode.FriendRequestAlreadyReceived));
         }
         
         //将好友申请记录存入数据库中

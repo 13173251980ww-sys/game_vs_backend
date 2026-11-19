@@ -16,5 +16,6 @@ public enum ApiCode
     FriendTargetNotFound,
     AlreadyFriends,
     FriendRequestAlreadyPending,
-    FriendRequestNotPending
+    FriendRequestNotPending,
+    FriendRequestAlreadyReceived
 }
