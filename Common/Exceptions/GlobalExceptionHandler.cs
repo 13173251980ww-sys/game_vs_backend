@@ -1,6 +1,6 @@
 ﻿namespace game_vs_backend.Common.Exceptions;
 
-using Responses;
+using Contracts;
 using Features.Auth;
 using Microsoft.AspNetCore.Diagnostics;
 

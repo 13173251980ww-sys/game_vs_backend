@@ -1,15 +1,20 @@
-using game_vs_backend.Common.Responses;
+using game_vs_backend.Common.Contracts;
 using Microsoft.EntityFrameworkCore;
 
-namespace game_vs_backend.Features.Friend;
+namespace game_vs_backend.Features.Friend.Services;
+using Common.WebSockets;
 
 public class FriendService
 {
     private readonly GameDbContext _db;
+    private readonly WebSocketConnectionManager _connectionManager;
 
-    public FriendService(GameDbContext db)
+    public FriendService(
+        GameDbContext db,
+        WebSocketConnectionManager connectionManager)
     {
         _db = db;
+        _connectionManager = connectionManager;
     }
 
     public async Task<ApiResponse<FriendSearchResponse>> SearchPlayersAsync(string? keyword, int accountId)
@@ -95,9 +100,31 @@ public class FriendService
             ReceiverId = receiverId,
             Status = FriendRequestStatus.Pending
         };
-
+        
         _db.FriendRequests.Add(friendRequest);
         await _db.SaveChangesAsync();
+        
+        //尝试通知被申请方,离线或发送失败不影响申请结果
+        var senderUsername = await _db.Accounts
+            .Where(account => account.Id == senderId)
+            .Select(account => account.Username)
+            .SingleAsync();
+        
+        var notification = new FriendRequestNotification
+        {
+            FriendRequestId = friendRequest.Id,
+            SenderId = senderId,
+            SenderUsername = senderUsername
+        };
+        
+        var message = new WebSocketMessage<FriendRequestNotification>
+        {
+            Type = "friend.request.received",
+            RequestId = "",
+            Payload = notification
+        };
+        
+        await _connectionManager.TrySendAsync(receiverId, message);
 
         var response = new SendFriendResponse
         {

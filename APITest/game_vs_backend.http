@@ -78,3 +78,37 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwI
 ###
 GET http://localhost:5094/api/friends
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk1MDA0NTcwLCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.hFoZRKd6cq1AVvgFgWKHgHr76wIRWZPbs5cmcd4hPOc
+
+### 登录
+POST http://localhost:5094/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "xiaolian",
+  "password": "111111111111111"
+}
+
+### WebSocket 回显测试
+WEBSOCKET ws://localhost:5094/ws
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk1MjM1MzEzLCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.um0tblLo1RIcOR1TucU2-NMVv0XpS1nEcTAT5Fzo3dw
+
+{"type":"system.ping","requestId":"001","payload":{}}
+
+### WebSocket 连接二
+WEBSOCKET ws://localhost:5094/ws
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwIjoxNzk1MjUxNzYzLCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.KOA1h2G3H7TFx_VA_4ZbccglSjfIHjrUAWo2h-ztw-8
+
+{"type":"system.ping","requestId":"001","payload":{}}
+
+### 用A发送好友申请
+POST http://localhost:5094/api/friends/requests
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk1MjUxNzA1LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.G0SxwVDoE4vTqnken0Csqyix9PJsOFAFMf1PH5q-sBE
+Content-Type: application/json
+
+{
+  "receiverId": 3
+}
+
+###
+POST http://localhost:5094/api/friends/requests/4/reject
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwIjoxNzk1MjUxNzYzLCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.KOA1h2G3H7TFx_VA_4ZbccglSjfIHjrUAWo2h-ztw-8

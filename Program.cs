@@ -1,3 +1,4 @@
+using game_vs_backend.Common;
 using Microsoft.EntityFrameworkCore;
 using game_vs_backend.Features.Auth;
 using game_vs_backend.Common.Exceptions;
@@ -9,7 +10,10 @@ using game_vs_backend.Features.Wallet;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using game_vs_backend.Common.Authentication;
+using game_vs_backend.Common.WebSockets;
 using game_vs_backend.Data.Interceptors;
+using game_vs_backend.Features.Friend.Endpoints;
+using game_vs_backend.Features.Friend.Services;
 
 namespace game_vs_backend;
 
@@ -74,6 +78,7 @@ public class Program
         builder.Services.AddScoped<CurrentUser>();
         builder.Services.AddScoped<JwtAuthEvents>();
         
+        builder.Services.AddSingleton<WebSocketConnectionManager>();
         var app = builder.Build();
         app.UseExceptionHandler();
         
@@ -85,6 +90,11 @@ public class Program
         }
         
         app.UseHttpsRedirection();
+        
+        app.UseWebSockets(new WebSocketOptions
+        {
+            KeepAliveInterval = TimeSpan.FromSeconds(20)
+        });
 
         app.UseAuthentication();
         app.UseAuthorization();
@@ -96,6 +106,7 @@ public class Program
         app.MapCharacterEndpoints();
         app.MapFriendpoints();
 
+        app.MapWebSocketEndpoints();
         app.Run();
     }
 }

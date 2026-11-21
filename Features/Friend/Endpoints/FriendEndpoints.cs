@@ -1,6 +1,7 @@
 using game_vs_backend.Common.Authentication;
+using game_vs_backend.Features.Friend.Services;
 
-namespace game_vs_backend.Features.Friend;
+namespace game_vs_backend.Features.Friend.Endpoints;
 
 public static class FriendEndpoints
 {

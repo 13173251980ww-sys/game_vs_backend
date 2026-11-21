@@ -1,5 +1,5 @@
 using System.Data;
-using game_vs_backend.Common.Responses;
+using game_vs_backend.Common.Contracts;
 using game_vs_backend.Features.Rooms;
 using Microsoft.EntityFrameworkCore;
 

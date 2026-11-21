@@ -1,4 +1,4 @@
-﻿namespace game_vs_backend.Common.Responses;
+﻿namespace game_vs_backend.Common.Contracts;
 
 public class ApiResponse<T> where T : class
 {

@@ -1,4 +1,4 @@
-using game_vs_backend.Common.Responses;
+using game_vs_backend.Common.Contracts;
 using Microsoft.EntityFrameworkCore;
 
 namespace game_vs_backend.Features.Character;
