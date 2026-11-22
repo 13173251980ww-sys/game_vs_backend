@@ -1,5 +1,6 @@
 using System.Data;
 using game_vs_backend.Common.Contracts;
+using game_vs_backend.Common.WebSockets;
 using game_vs_backend.Features.Rooms;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,10 +9,12 @@ namespace game_vs_backend.Features.Room;
 public class RoomService
 {
     private readonly GameDbContext _db;
+    private readonly WebSocketConnectionManager _connectionManager;
 
-    public RoomService(GameDbContext db)
+    public RoomService(GameDbContext db, WebSocketConnectionManager connectionManager)
     {
         _db = db;
+        _connectionManager = connectionManager;
     }
 
     public async Task<ApiResponse<CreateRoomResponse>> CreateRoomAsync(CreateRoomRequest? request, int ownerId)
@@ -198,6 +201,22 @@ public class RoomService
 
         //结束事务
         await transaction.CommitAsync();
+
+        if (!alreadyJoined)
+        {
+            var message = new WebSocketMessage<RoomMembersChangedNotification>
+            {
+                Type = "room.members.changed",
+                RequestId = "",
+                Payload = new RoomMembersChangedNotification { RoomId = room.Id }
+            };
+
+            // 提交成功后再通知其他成员；离线或发送失败不影响加入结果。
+            foreach (var member in room.Members.Where(member => member.AccountId != accountId))
+            {
+                await _connectionManager.TrySendAsync(member.AccountId, message);
+            }
+        }
 
         return ApiResponse<JoinRoomResponse>.Success(response);
     }
