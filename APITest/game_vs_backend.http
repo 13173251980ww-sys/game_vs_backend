@@ -117,4 +117,18 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwI
 GET http://localhost:5094/api/rooms/28
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk1MzMxMzQ4LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.eDpkwK1nI0SxnJs_0HznmvkcWdMog3lRMoxZC0VMEdA
 
+### A 连接并发送聊天消息
+WEBSOCKET ws://localhost:5094/ws
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk1MzM3NTE2LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.F27mfHpvzpVYUzxFD-ehIIYP-yv6GM-_bG6xhZajqRQ
+Content-Type: application/json
+
+{
+  "type": "room.chat.send",
+  "requestId": "chat-test-001",
+  "payload": {
+    "roomId": 34,
+    "content": "你好，这是聊天测试"
+  }
+}
+
 

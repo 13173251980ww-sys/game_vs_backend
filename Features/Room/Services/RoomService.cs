@@ -341,13 +341,27 @@ public class RoomService
         if (sender == null)
             return false;
 
-        var notification = new RoomChatNotification
+        var chatMessage = new RoomChatMessage
         {
             RoomId = request.RoomId,
             SenderId = sender.AccountId,
             SenderUsername = sender.Username,
             Content = content,
             SentAtUtc = DateTime.UtcNow
+        };
+
+        // 先保存消息，只有保存成功后才广播。
+        _db.RoomChatMessages.Add(chatMessage);
+        await _db.SaveChangesAsync(cancellationToken);
+
+        var notification = new RoomChatNotification
+        {
+            MessageId = chatMessage.Id,
+            RoomId = chatMessage.RoomId,
+            SenderId = chatMessage.SenderId,
+            SenderUsername = chatMessage.SenderUsername,
+            Content = chatMessage.Content,
+            SentAtUtc = chatMessage.SentAtUtc
         };
 
         var message = new WebSocketMessage<RoomChatNotification>

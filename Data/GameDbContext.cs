@@ -11,6 +11,7 @@ public class GameDbContext : DbContext
     public DbSet<Account> Accounts => Set<Account>();
     public DbSet<Room> Rooms => Set<Room>();
     public DbSet<RoomMember> RoomMembers => Set<RoomMember>();
+    public DbSet<RoomChatMessage> RoomChatMessages => Set<RoomChatMessage>();
     public DbSet<PlayerCharacter> PlayerCharacters => Set<PlayerCharacter>();
     public DbSet<FriendRequest> FriendRequests => Set<FriendRequest>();
 

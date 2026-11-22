@@ -2,6 +2,8 @@
 
 public class RoomChatNotification
 {
+    public long MessageId { get; set; }
+
     public int RoomId { get; set; }
 
     public int SenderId { get; set; }
