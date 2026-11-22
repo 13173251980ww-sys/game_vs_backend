@@ -163,6 +163,25 @@ public class FriendService
 
     public async Task<ApiResponse<AcceptFriendResponse>> AcceptRequestAsync(int requestId, int accountId)
     {
+        // 在更新前确认接收方，并查询推送需要的信息。
+        var requestInfo = await (
+                from request in _db.FriendRequests
+                join receiver in _db.Accounts on request.ReceiverId equals receiver.Id
+                where request.Id == requestId &&
+                      request.ReceiverId == accountId &&
+                      request.Status == FriendRequestStatus.Pending
+                select new
+                {
+                    request.SenderId,
+                    ReceiverUsername = receiver.Username
+                })
+            .SingleOrDefaultAsync();
+
+        if (requestInfo == null)
+        {
+            return ApiResponse<AcceptFriendResponse>.Fail(ApiCode.FriendRequestNotPending);
+        }
+
         var updatedAtUtc = DateTime.UtcNow;
         //更新好友申请状态为已接受
         int updatedRows = await _db.FriendRequests
@@ -177,6 +196,21 @@ public class FriendService
         {
             return ApiResponse<AcceptFriendResponse>.Fail(ApiCode.FriendRequestNotPending);
         }
+
+        // 只有本次条件更新成功，才通知申请人；推送失败不改变同意结果。
+        var message = new WebSocketMessage<FriendRequestAcceptedNotification>
+        {
+            Type = "friend.request.accepted",
+            RequestId = "",
+            Payload = new FriendRequestAcceptedNotification
+            {
+                FriendRequestId = requestId,
+                FriendId = accountId,
+                FriendUsername = requestInfo.ReceiverUsername
+            }
+        };
+
+        await _connectionManager.TrySendAsync(requestInfo.SenderId, message);
 
         return ApiResponse<AcceptFriendResponse>.Success(new AcceptFriendResponse { RequestId = requestId });
     }

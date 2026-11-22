@@ -90,19 +90,19 @@ Content-Type: application/json
 
 ### WebSocket 回显测试
 WEBSOCKET ws://localhost:5094/ws
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk1MjM1MzEzLCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.um0tblLo1RIcOR1TucU2-NMVv0XpS1nEcTAT5Fzo3dw
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk1MzIyNzY4LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.gTq2IEkUWU9CjJ6UUtYE8DHwyAdXNrgDjeDgUMKFiZU
 
 {"type":"system.ping","requestId":"001","payload":{}}
 
 ### WebSocket 连接二
 WEBSOCKET ws://localhost:5094/ws
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwIjoxNzk1MjUxNzYzLCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.KOA1h2G3H7TFx_VA_4ZbccglSjfIHjrUAWo2h-ztw-8
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk1MzIyODgwLCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.vRV1yaXKsk4wBYVIfxeH9rCBLttZjYlNSMFZ-7Yef1s
 
 {"type":"system.ping","requestId":"001","payload":{}}
 
 ### 用A发送好友申请
 POST http://localhost:5094/api/friends/requests
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk1MjUxNzA1LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.G0SxwVDoE4vTqnken0Csqyix9PJsOFAFMf1PH5q-sBE
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk1MzIyODgwLCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.vRV1yaXKsk4wBYVIfxeH9rCBLttZjYlNSMFZ-7Yef1s
 Content-Type: application/json
 
 {
@@ -110,5 +110,5 @@ Content-Type: application/json
 }
 
 ###
-POST http://localhost:5094/api/friends/requests/4/reject
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwIjoxNzk1MjUxNzYzLCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.KOA1h2G3H7TFx_VA_4ZbccglSjfIHjrUAWo2h-ztw-8
+POST http://localhost:5094/api/friends/requests/9/accept
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwIjoxNzk1MzIyOTc0LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.2TYhtuQReVrwP5QgIUZJnepNWo77mzfPztssZTDktIY
