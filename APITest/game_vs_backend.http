@@ -116,3 +116,5 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwI
 ### 房间详情
 GET http://localhost:5094/api/rooms/28
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk1MzMxMzQ4LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.eDpkwK1nI0SxnJs_0HznmvkcWdMog3lRMoxZC0VMEdA
+
+

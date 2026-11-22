@@ -2,6 +2,8 @@
 using game_vs_backend.Common.Authentication;
 using System.Text.Json;
 using game_vs_backend.Common.Contracts;
+using game_vs_backend.Features.Room;
+using game_vs_backend.Features.Rooms.DTO;
 
 namespace game_vs_backend.Common.WebSockets;
 
@@ -15,7 +17,8 @@ public static class WebSocketEndpoints
     private static async Task HandleConnection(
         HttpContext context,
         CurrentUser currentUser,
-        WebSocketConnectionManager connectionManager)
+        WebSocketConnectionManager connectionManager,
+        IServiceScopeFactory scopeFactory)
     {
         if (!context.WebSockets.IsWebSocketRequest)
         {
@@ -76,6 +79,68 @@ public static class WebSocketEndpoints
                         
                         //回复心跳消息
                         await connection.SendAsync(message, heartbeatTimeout.Token);
+
+                        break;
+                    }
+                    case "room.chat.send":
+                    {
+                        SendRoomChatRequest? chatRequest;
+
+                        try
+                        {
+                            chatRequest = request.Payload
+                                .Deserialize<SendRoomChatRequest>(
+                                    new JsonSerializerOptions(JsonSerializerDefaults.Web));
+                        }
+                        catch (JsonException)
+                        {
+                            await connection.SendAsync(
+                                new WebSocketMessage<string>
+                                {
+                                    Type = "room.chat.error",
+                                    RequestId = request.RequestId,
+                                    Payload = "聊天消息格式不正确"
+                                },
+                                heartbeatTimeout.Token);
+
+                            break;
+                        }
+
+                        if (chatRequest == null)
+                        {
+                            await connection.SendAsync(
+                                new WebSocketMessage<string>
+                                {
+                                    Type = "room.chat.error",
+                                    RequestId = request.RequestId,
+                                    Payload = "聊天消息不能为空"
+                                },
+                                heartbeatTimeout.Token);
+
+                            break;
+                        }
+
+                        await using var scope = scopeFactory.CreateAsyncScope();
+
+                        var roomService = scope.ServiceProvider
+                            .GetRequiredService<RoomService>();
+
+                        bool sent = await roomService.SendChatAsync(
+                            accountId,
+                            chatRequest,
+                            heartbeatTimeout.Token);
+
+                        if (!sent)
+                        {
+                            await connection.SendAsync(
+                                new WebSocketMessage<string>
+                                {
+                                    Type = "room.chat.error",
+                                    RequestId = request.RequestId,
+                                    Payload = "发送失败：请确认房间成员身份，消息长度应为 1～200 个字符"
+                                },
+                                heartbeatTimeout.Token);
+                        }
 
                         break;
                     }

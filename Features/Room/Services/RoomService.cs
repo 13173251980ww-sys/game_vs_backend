@@ -3,6 +3,7 @@ using game_vs_backend.Common.Contracts;
 using game_vs_backend.Common.WebSockets;
 using game_vs_backend.Features.Rooms;
 using Microsoft.EntityFrameworkCore;
+using game_vs_backend.Features.Rooms.DTO;
 
 namespace game_vs_backend.Features.Room;
 
@@ -312,5 +313,59 @@ public class RoomService
             RoomId = roomId,
             RoomDeleted = roomDeleted
         });
+    }
+    
+    public async Task<bool> SendChatAsync(
+        int accountId,
+        SendRoomChatRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        string content = request.Content?.Trim() ?? "";
+        
+        if (request.RoomId <= 0 ||
+            content.Length == 0 ||
+            content.Length > 200)
+        {
+            return false;
+        }
+
+        //查询房间成员
+        var members = await _db.RoomMembers
+            .AsNoTracking()
+            .Where(member => member.RoomId == request.RoomId)
+            .ToArrayAsync(cancellationToken);
+
+        var sender = members.SingleOrDefault(
+            member => member.AccountId == accountId);
+
+        if (sender == null)
+            return false;
+
+        var notification = new RoomChatNotification
+        {
+            RoomId = request.RoomId,
+            SenderId = sender.AccountId,
+            SenderUsername = sender.Username,
+            Content = content,
+            SentAtUtc = DateTime.UtcNow
+        };
+
+        var message = new WebSocketMessage<RoomChatNotification>
+        {
+            Type = "room.chat.received",
+            RequestId = "",
+            Payload = notification
+        };
+
+        //包括发送者在内,向所有在线房间成员广播。
+        var sendTasks = members.Select(member =>
+            _connectionManager.TrySendAsync(
+                member.AccountId,
+                message,
+                cancellationToken));
+
+        await Task.WhenAll(sendTasks);
+
+        return true;
     }
 }
