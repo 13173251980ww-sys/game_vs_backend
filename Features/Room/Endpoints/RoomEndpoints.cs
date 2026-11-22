@@ -16,6 +16,9 @@ public static class RoomEndpoints
         app.MapGet("/api/rooms/{roomId:int}", GetRoomDetail)
             .RequireAuthorization();
 
+        app.MapGet("/api/rooms/{roomId:int}/messages", GetChatHistory)
+            .RequireAuthorization();
+
         app.MapPost("/api/rooms/{roomId:int}/join", JoinRoom)
             .RequireAuthorization();
 
@@ -49,6 +52,18 @@ public static class RoomEndpoints
         RoomService roomService)
     {
         var response = await roomService.GetRoomDetailAsync(roomId, currentUser.AccountId);
+
+        return Results.Ok(response);
+    }
+
+    private static async Task<IResult> GetChatHistory(
+        int roomId,
+        CurrentUser currentUser,
+        RoomService roomService,
+        CancellationToken cancellationToken)
+    {
+        var response = await roomService.GetChatHistoryAsync(
+            roomId, currentUser.AccountId, cancellationToken);
 
         return Results.Ok(response);
     }

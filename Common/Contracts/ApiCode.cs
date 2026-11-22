@@ -18,5 +18,8 @@ public enum ApiCode
     FriendRequestAlreadyPending,
     FriendRequestNotPending,
     FriendRequestAlreadyReceived,
-    RoomNotMember
+    RoomNotMember,
+    IncorrectOldPassword,
+    PasswordUnchanged,
+    PasswordChangeConflict
 }

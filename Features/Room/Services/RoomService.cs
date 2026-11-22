@@ -41,14 +41,14 @@ public class RoomService
             roomName = $"对战房间-{suffix}";
         }
 
-        // 创建房间，Id 由数据库自动生成。
+        //创建房间，Id 由数据库自动生成
         var room = new Rooms.Room
         {
             Name = roomName,
             OwnerId = ownerId
         };
 
-        // 把房主加入成员列表。
+        //把房主加入成员列表
         room.Members.Add(new RoomMember
         {
             AccountId = account.Id,
@@ -74,7 +74,7 @@ public class RoomService
 
     public async Task<ApiResponse<RoomListResponse>> GetRoomsAsync()
     {
-        // 查询房间，按房间 ID 排序，并生成返回给客户端的数据。
+        //查询房间，按房间 ID 排序，并生成返回给客户端的数据
         var rooms = await _db.Rooms
             .AsNoTracking()
             .OrderBy(room => room.Id)
@@ -134,7 +134,7 @@ public class RoomService
 
     public async Task<ApiResponse<JoinRoomResponse>> JoinRoomAsync(int roomId, int accountId)
     {
-        // 检验账号是否存在
+        //检验账号是否存在
         var account = await _db.Accounts
             .AsNoTracking()
             .SingleOrDefaultAsync(a => a.Id == accountId);
@@ -212,7 +212,7 @@ public class RoomService
                 Payload = new RoomMembersChangedNotification { RoomId = room.Id }
             };
 
-            // 提交成功后再通知其他成员；离线或发送失败不影响加入结果。
+            //提交成功后再通知其他成员；离线或发送失败不影响加入结果
             foreach (var member in room.Members.Where(member => member.AccountId != accountId))
             {
                 await _connectionManager.TrySendAsync(member.AccountId, message);
@@ -315,6 +315,59 @@ public class RoomService
         });
     }
     
+    public async Task<ApiResponse<RoomChatHistoryResponse>> GetChatHistoryAsync(
+        int roomId,
+        int accountId,
+        CancellationToken cancellationToken = default)
+    {
+        bool roomExists = await _db.Rooms
+            .AnyAsync(room => room.Id == roomId, cancellationToken);
+
+        if (!roomExists)
+        {
+            return ApiResponse<RoomChatHistoryResponse>.Fail(ApiCode.RoomNotFound);
+        }
+
+        bool isMember = await _db.RoomMembers
+            .AnyAsync(member => member.RoomId == roomId && member.AccountId == accountId,
+                cancellationToken);
+
+        if (!isMember)
+        {
+            return ApiResponse<RoomChatHistoryResponse>.Fail(ApiCode.RoomNotMember);
+        }
+
+        var messages = await _db.RoomChatMessages
+            .AsNoTracking()
+            .Where(message => message.RoomId == roomId)
+            .OrderByDescending(message => message.Id)
+            .Take(50)
+            .Select(message => new RoomChatNotification
+            {
+                MessageId = message.Id,
+                RoomId = message.RoomId,
+                SenderId = message.SenderId,
+                SenderUsername = message.SenderUsername,
+                Content = message.Content,
+                SentAtUtc = message.SentAtUtc
+            })
+            .ToArrayAsync(cancellationToken);
+
+        // 先取最新 50 条，再按从旧到新的顺序展示。
+        Array.Reverse(messages);
+
+        // MySQL datetime 不保存时区，读取后恢复 UTC 标记。
+        foreach (var message in messages)
+        {
+            message.SentAtUtc = DateTime.SpecifyKind(message.SentAtUtc, DateTimeKind.Utc);
+        }
+
+        return ApiResponse<RoomChatHistoryResponse>.Success(new RoomChatHistoryResponse
+        {
+            Messages = messages
+        });
+    }
+
     public async Task<bool> SendChatAsync(
         int accountId,
         SendRoomChatRequest request,

@@ -58,6 +58,59 @@ public class AuthService
         });
     }
 
+    public async Task<ApiResponse<ChangePasswordResponse>> ChangePasswordAsync(
+        ChangePasswordRequest request,
+        int accountId,
+        CancellationToken cancellationToken = default)
+    {
+        // 保留密码原文，不对密码执行 Trim。
+        var oldPassword = request.OldPassword;
+        var newPassword = request.NewPassword;
+
+        if (string.IsNullOrEmpty(oldPassword))
+            return ApiResponse<ChangePasswordResponse>.Fail(ApiCode.IncorrectOldPassword);
+
+        if (string.IsNullOrEmpty(newPassword) || newPassword.Length < 15 || newPassword.Length > 20)
+            return ApiResponse<ChangePasswordResponse>.Fail(ApiCode.InvalidPassword);
+
+        var account = await _db.Accounts
+            .AsNoTracking()
+            .SingleOrDefaultAsync(account => account.Id == accountId, cancellationToken);
+
+        if (account is null)
+            return ApiResponse<ChangePasswordResponse>.Fail(ApiCode.Unauthorized);
+
+        var passwordHasher = new PasswordHasher<Account>();
+        var verification = passwordHasher.VerifyHashedPassword(
+            account, account.PasswordHash, oldPassword);
+
+        if (verification == PasswordVerificationResult.Failed)
+            return ApiResponse<ChangePasswordResponse>.Fail(ApiCode.IncorrectOldPassword);
+
+        if (string.Equals(oldPassword, newPassword, StringComparison.Ordinal))
+            return ApiResponse<ChangePasswordResponse>.Fail(ApiCode.PasswordUnchanged);
+
+        var originalHash = account.PasswordHash;
+        var newHash = passwordHasher.HashPassword(account, newPassword);
+        var updatedAtUtc = DateTime.UtcNow;
+
+        // ExecuteUpdateAsync 不经过保存拦截器，因此在此填充更新时间。
+        // 同时匹配原哈希，防止并发修改覆盖已经更新的密码。
+        int updatedRows = await _db.Accounts
+            .Where(account => account.Id == accountId && account.PasswordHash == originalHash)
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(account => account.PasswordHash, newHash)
+                .SetProperty(account => account.UpdatedAtUtc, updatedAtUtc), cancellationToken);
+
+        if (updatedRows == 0)
+            return ApiResponse<ChangePasswordResponse>.Fail(ApiCode.PasswordChangeConflict);
+
+        return ApiResponse<ChangePasswordResponse>.Success(new ChangePasswordResponse
+        {
+            Changed = true
+        });
+    }
+
     public async Task<ApiResponse<LoginResponse>> LoginAsync(LoginRequest request)
     {
         var username = request.Username?.Trim();
