@@ -280,8 +280,32 @@ public class RoomService
         }
 
         await _db.SaveChangesAsync();
+
+        // 在事务内取得剩余成员，提交成功后再发送通知。
+        var remainingMemberIds = roomDeleted
+            ? Array.Empty<int>()
+            : await _db.RoomMembers
+                .Where(m => m.RoomId == roomId && m.AccountId != accountId)
+                .Select(m => m.AccountId)
+                .ToArrayAsync();
+
         //提交事务
         await transaction.CommitAsync();
+
+        if (remainingMemberIds.Length > 0)
+        {
+            var message = new WebSocketMessage<RoomMembersChangedNotification>
+            {
+                Type = "room.members.changed",
+                RequestId = "",
+                Payload = new RoomMembersChangedNotification { RoomId = roomId }
+            };
+
+            foreach (var remainingMemberId in remainingMemberIds)
+            {
+                await _connectionManager.TrySendAsync(remainingMemberId, message);
+            }
+        }
 
         return ApiResponse<LeaveRoomResponse>.Success(new LeaveRoomResponse
         {
