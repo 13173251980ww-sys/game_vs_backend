@@ -17,5 +17,6 @@ public enum ApiCode
     AlreadyFriends,
     FriendRequestAlreadyPending,
     FriendRequestNotPending,
-    FriendRequestAlreadyReceived
+    FriendRequestAlreadyReceived,
+    RoomNotMember
 }

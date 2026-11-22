@@ -91,6 +91,43 @@ public class RoomService
         return ApiResponse<RoomListResponse>.Success(response);
     }
 
+    public async Task<ApiResponse<RoomDetailResponse>> GetRoomDetailAsync(int roomId, int accountId)
+    {
+        var response = await _db.Rooms
+            .AsNoTracking()
+            .Where(room => room.Id == roomId)
+            .Select(room => new RoomDetailResponse
+            {
+                RoomId = room.Id,
+                RoomName = room.Name,
+                OwnerId = room.OwnerId,
+                MaxPlayers = room.MaxPlayers,
+                Members = room.Members
+                    .OrderBy(member => member.AccountId)
+                    .Select(member => new RoomMemberResponse
+                    {
+                        AccountId = member.AccountId,
+                        Username = member.Username
+                    })
+                    .ToArray()
+            })
+            .SingleOrDefaultAsync();
+
+        if (response == null)
+        {
+            return ApiResponse<RoomDetailResponse>.Fail(ApiCode.RoomNotFound);
+        }
+
+        if (!response.Members.Any(member => member.AccountId == accountId))
+        {
+            return ApiResponse<RoomDetailResponse>.Fail(ApiCode.RoomNotMember);
+        }
+
+        response.PlayerCount = response.Members.Length;
+
+        return ApiResponse<RoomDetailResponse>.Success(response);
+    }
+
     public async Task<ApiResponse<JoinRoomResponse>> JoinRoomAsync(int roomId, int accountId)
     {
         // 检验账号是否存在

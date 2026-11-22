@@ -84,8 +84,8 @@ POST http://localhost:5094/api/auth/login
 Content-Type: application/json
 
 {
-  "username": "xiaolian",
-  "password": "111111111111111"
+  "username": "xiaoming",
+  "password": "114514"
 }
 
 ### WebSocket 回显测试
@@ -112,3 +112,7 @@ Content-Type: application/json
 ###
 POST http://localhost:5094/api/friends/requests/9/accept
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwiZXhwIjoxNzk1MzIyOTc0LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.2TYhtuQReVrwP5QgIUZJnepNWo77mzfPztssZTDktIY
+
+### 房间详情
+GET http://localhost:5094/api/rooms/28
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk1MzMxMzQ4LCJpc3MiOiJnYW1lX3ZzX2JhY2tlbmQiLCJhdWQiOiJnYW1lX3ZzX2FwaSJ9.eDpkwK1nI0SxnJs_0HznmvkcWdMog3lRMoxZC0VMEdA
