@@ -116,6 +116,9 @@ namespace game_vs_backend.Data.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<Guid?>("BattleId")
+                        .HasColumnType("char(36)");
+
                     b.Property<int>("MaxPlayers")
                         .HasColumnType("int");
 

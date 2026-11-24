@@ -8,6 +8,7 @@ public class RoomDetailResponse
 
     public int OwnerId { get; set; }
 
+    public Guid? BattleId { get; set; }
     public int PlayerCount { get; set; }
 
     public int MaxPlayers { get; set; }

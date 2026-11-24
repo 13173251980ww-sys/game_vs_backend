@@ -23,5 +23,9 @@ public enum ApiCode
     PasswordUnchanged,
     PasswordChangeConflict,
     CharacterNotOwned,
-    CharacterCannotBattle
+    CharacterCannotBattle,
+    RoomNotOwner,
+    RoomNotFull,
+    RoomCharactersNotSelected,
+    RoomBattleAlreadyStarted
 }

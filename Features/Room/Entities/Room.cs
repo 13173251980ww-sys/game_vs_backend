@@ -12,5 +12,7 @@ public class Room : IUpdatedAt
     
     public int MaxPlayers { get; set; } = 2;
 
+    public Guid? BattleId { get; set; }
+
     public DateTime UpdatedAtUtc { get; set; }
 }

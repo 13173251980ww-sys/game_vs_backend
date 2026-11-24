@@ -110,6 +110,7 @@ public class RoomService
                 RoomId = room.Id,
                 RoomName = room.Name,
                 OwnerId = room.OwnerId,
+                BattleId = room.BattleId,
                 MaxPlayers = room.MaxPlayers,
                 Members = room.Members
                     .OrderBy(member => member.AccountId)
@@ -138,6 +139,63 @@ public class RoomService
         return ApiResponse<RoomDetailResponse>.Success(response);
     }
 
+    public async Task<ApiResponse<StartBattleResponse>> StartBattleAsync(
+        int roomId, int accountId, CancellationToken cancellationToken)
+    {
+        await using var transaction = await _db.Database
+            .BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
+
+        var rooms = await _db.Rooms
+            .FromSqlInterpolated($"SELECT * FROM `rooms` WHERE `Id` = {roomId} FOR UPDATE")
+            .ToListAsync(cancellationToken);
+        var room = rooms.SingleOrDefault();
+
+        if (room is null)
+            return ApiResponse<StartBattleResponse>.Fail(ApiCode.RoomNotFound);
+
+        if (room.OwnerId != accountId)
+            return ApiResponse<StartBattleResponse>.Fail(ApiCode.RoomNotOwner);
+
+        if (room.BattleId is Guid existingBattleId)
+        {
+            return ApiResponse<StartBattleResponse>.Success(new StartBattleResponse
+            {
+                RoomId = roomId,
+                BattleId = existingBattleId
+            });
+        }
+
+        var members = await _db.RoomMembers
+            .Where(member => member.RoomId == roomId)
+            .Select(member => new { member.AccountId, member.SelectedCharacterId })
+            .ToArrayAsync(cancellationToken);
+
+        if (members.Length != 2 || members.Length != room.MaxPlayers)
+            return ApiResponse<StartBattleResponse>.Fail(ApiCode.RoomNotFull);
+
+        if (members.Any(member => member.SelectedCharacterId is null))
+            return ApiResponse<StartBattleResponse>.Fail(ApiCode.RoomCharactersNotSelected);
+
+        if (members.Any(member => !_characterOptions.BattleCharacterIds.Contains(
+                member.SelectedCharacterId.GetValueOrDefault())))
+            return ApiResponse<StartBattleResponse>.Fail(ApiCode.CharacterCannotBattle);
+
+        var battleId = Guid.NewGuid();
+        room.BattleId = battleId;
+        await _db.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+
+        await NotifyRoomMembersChangedAsync(roomId, members
+            .Where(member => member.AccountId != accountId)
+            .Select(member => member.AccountId));
+
+        return ApiResponse<StartBattleResponse>.Success(new StartBattleResponse
+        {
+            RoomId = roomId,
+            BattleId = battleId
+        });
+    }
+
     public async Task<ApiResponse<RoomMemberResponse>> SelectCharacterAsync(
         int roomId, int accountId, int characterId, CancellationToken cancellationToken)
     {
@@ -149,13 +207,17 @@ public class RoomService
             .FromSqlInterpolated($"SELECT * FROM `rooms` WHERE `Id` = {roomId} FOR UPDATE")
             .AsNoTracking()
             .ToListAsync(cancellationToken);
-        if (rooms.Count == 0)
+        var room = rooms.SingleOrDefault();
+        if (room is null)
             return ApiResponse<RoomMemberResponse>.Fail(ApiCode.RoomNotFound);
 
         var member = await _db.RoomMembers.SingleOrDefaultAsync(
             m => m.RoomId == roomId && m.AccountId == accountId, cancellationToken);
         if (member is null)
             return ApiResponse<RoomMemberResponse>.Fail(ApiCode.RoomNotMember);
+
+        if (room.BattleId.HasValue)
+            return ApiResponse<RoomMemberResponse>.Fail(ApiCode.RoomBattleAlreadyStarted);
 
         var ownsCharacter = await _db.PlayerCharacters.AnyAsync(
             c => c.AccountId == accountId && c.CharacterId == characterId && c.Quantity > 0,
@@ -225,6 +287,9 @@ public class RoomService
 
         if (!alreadyJoined)
         {
+            if (room.BattleId.HasValue)
+                return ApiResponse<JoinRoomResponse>.Fail(ApiCode.RoomBattleAlreadyStarted);
+
             //检查房间是否已满
             if (room.Members.Count >= room.MaxPlayers)
             {
