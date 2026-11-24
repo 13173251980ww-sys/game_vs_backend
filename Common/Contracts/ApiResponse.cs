@@ -10,11 +10,9 @@ public class ApiResponse<T> where T : class
     {
         var (responseCode, message) = code switch
         {
-            ApiCode.CharacterNotOwned => ("20004", "你尚未拥有该角色"),
             ApiCode.IncorrectOldPassword => ("10006", "旧密码不正确"),
             ApiCode.PasswordUnchanged => ("10007", "新密码不能与旧密码相同"),
             ApiCode.PasswordChangeConflict => ("10008", "密码已发生变化，请使用当前密码重试"),
-            ApiCode.RoomNotMember => ("20003", "你不是该房间的成员"),
             ApiCode.InvalidUsername => ("10001", "用户名字符长度必须在 1 到 8 之间"),
             ApiCode.InvalidPassword => ("10002", "密码字符长度必须在 15 到 20 之间"),
             ApiCode.UsernameAlreadyExists => ("10003", "用户名已存在"),
@@ -22,6 +20,9 @@ public class ApiResponse<T> where T : class
             ApiCode.Unauthorized => ("10005", "登录状态无效，请重新登录"),
             ApiCode.RoomNotFound => ("20001", "房间不存在"),
             ApiCode.RoomFull => ("20002", "房间已满"),
+            ApiCode.RoomNotMember => ("20003", "你不是该房间的成员"),
+            ApiCode.CharacterNotOwned => ("20004", "你尚未拥有该角色"),
+            ApiCode.CharacterCannotBattle => ("20005", "该角色无法出战"),
             ApiCode.GachaPoolExhausted => ("30001", "卡池角色已集齐"),
             ApiCode.InsufficientCoins => ("30002","金币不足，无法进行抽卡"),
             ApiCode.CannotAddSelf => ("40001","不能添加自己为好友"),

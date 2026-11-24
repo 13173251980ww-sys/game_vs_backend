@@ -1,6 +1,8 @@
 using System.Data;
 using game_vs_backend.Common.Contracts;
 using game_vs_backend.Common.WebSockets;
+using game_vs_backend.Features.Character;
+using Microsoft.Extensions.Options;
 using game_vs_backend.Features.Rooms;
 using Microsoft.EntityFrameworkCore;
 using game_vs_backend.Features.Rooms.DTO;
@@ -11,11 +13,14 @@ public class RoomService
 {
     private readonly GameDbContext _db;
     private readonly WebSocketConnectionManager _connectionManager;
+    private readonly CharacterOptions _characterOptions;
 
-    public RoomService(GameDbContext db, WebSocketConnectionManager connectionManager)
+    public RoomService(GameDbContext db, WebSocketConnectionManager connectionManager,
+        IOptions<CharacterOptions> characterOptions)
     {
         _db = db;
         _connectionManager = connectionManager;
+        _characterOptions = characterOptions.Value;
     }
 
     public async Task<ApiResponse<CreateRoomResponse>> CreateRoomAsync(CreateRoomRequest? request, int ownerId)
@@ -157,6 +162,9 @@ public class RoomService
             cancellationToken);
         if (!ownsCharacter)
             return ApiResponse<RoomMemberResponse>.Fail(ApiCode.CharacterNotOwned);
+
+        if (!_characterOptions.BattleCharacterIds.Contains(characterId))
+            return ApiResponse<RoomMemberResponse>.Fail(ApiCode.CharacterCannotBattle);
 
         member.SelectedCharacterId = characterId;
         await _db.SaveChangesAsync(cancellationToken);

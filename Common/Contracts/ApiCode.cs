@@ -22,5 +22,6 @@ public enum ApiCode
     IncorrectOldPassword,
     PasswordUnchanged,
     PasswordChangeConflict,
-    CharacterNotOwned
+    CharacterNotOwned,
+    CharacterCannotBattle
 }

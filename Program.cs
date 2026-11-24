@@ -38,6 +38,7 @@ public class Program
         var signingKey = jwt["SigningKey"]
                          ?? throw new InvalidOperationException("缺少 Jwt:SigningKey 配置");
         builder.Services.Configure<GachaOptions>(builder.Configuration.GetSection("Gacha"));
+        builder.Services.Configure<CharacterOptions>(builder.Configuration.GetSection("Characters"));
 
         builder.Services
             .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
