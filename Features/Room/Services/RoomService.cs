@@ -168,7 +168,14 @@ public class RoomService
 
         member.SelectedCharacterId = characterId;
         await _db.SaveChangesAsync(cancellationToken);
+
+        var otherMemberIds = await _db.RoomMembers
+            .Where(m => m.RoomId == roomId && m.AccountId != accountId)
+            .Select(m => m.AccountId)
+            .ToArrayAsync(cancellationToken);
+
         await transaction.CommitAsync(cancellationToken);
+        await NotifyRoomMembersChangedAsync(roomId, otherMemberIds);
 
         return ApiResponse<RoomMemberResponse>.Success(new RoomMemberResponse
         {
@@ -251,18 +258,9 @@ public class RoomService
 
         if (!alreadyJoined)
         {
-            var message = new WebSocketMessage<RoomMembersChangedNotification>
-            {
-                Type = "room.members.changed",
-                RequestId = "",
-                Payload = new RoomMembersChangedNotification { RoomId = room.Id }
-            };
-
-            //提交成功后再通知其他成员；离线或发送失败不影响加入结果
-            foreach (var member in room.Members.Where(member => member.AccountId != accountId))
-            {
-                await _connectionManager.TrySendAsync(member.AccountId, message);
-            }
+            await NotifyRoomMembersChangedAsync(room.Id, room.Members
+                .Where(member => member.AccountId != accountId)
+                .Select(member => member.AccountId));
         }
 
         return ApiResponse<JoinRoomResponse>.Success(response);
@@ -339,20 +337,7 @@ public class RoomService
         //提交事务
         await transaction.CommitAsync();
 
-        if (remainingMemberIds.Length > 0)
-        {
-            var message = new WebSocketMessage<RoomMembersChangedNotification>
-            {
-                Type = "room.members.changed",
-                RequestId = "",
-                Payload = new RoomMembersChangedNotification { RoomId = roomId }
-            };
-
-            foreach (var remainingMemberId in remainingMemberIds)
-            {
-                await _connectionManager.TrySendAsync(remainingMemberId, message);
-            }
-        }
+        await NotifyRoomMembersChangedAsync(roomId, remainingMemberIds);
 
         return ApiResponse<LeaveRoomResponse>.Success(new LeaveRoomResponse
         {
@@ -361,6 +346,21 @@ public class RoomService
         });
     }
     
+    private async Task NotifyRoomMembersChangedAsync(int roomId, IEnumerable<int> memberIds)
+    {
+        var message = new WebSocketMessage<RoomMembersChangedNotification>
+        {
+            Type = "room.members.changed",
+            RequestId = "",
+            Payload = new RoomMembersChangedNotification { RoomId = roomId }
+        };
+
+        foreach (var memberId in memberIds)
+        {
+            await _connectionManager.TrySendAsync(memberId, message);
+        }
+    }
+
     public async Task<ApiResponse<RoomChatHistoryResponse>> GetChatHistoryAsync(
         int roomId,
         int accountId,
