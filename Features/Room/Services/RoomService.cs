@@ -111,6 +111,7 @@ public class RoomService
                     .Select(member => new RoomMemberResponse
                     {
                         AccountId = member.AccountId,
+                        SelectedCharacterId = member.SelectedCharacterId,
                         Username = member.Username
                     })
                     .ToArray()
@@ -130,6 +131,43 @@ public class RoomService
         response.PlayerCount = response.Members.Length;
 
         return ApiResponse<RoomDetailResponse>.Success(response);
+    }
+
+    public async Task<ApiResponse<RoomMemberResponse>> SelectCharacterAsync(
+        int roomId, int accountId, int characterId, CancellationToken cancellationToken)
+    {
+        await using var transaction = await _db.Database
+            .BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
+
+        // 与加入、退出房间共用房间行锁，避免选角与退出同时修改成员记录。
+        var rooms = await _db.Rooms
+            .FromSqlInterpolated($"SELECT * FROM `rooms` WHERE `Id` = {roomId} FOR UPDATE")
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+        if (rooms.Count == 0)
+            return ApiResponse<RoomMemberResponse>.Fail(ApiCode.RoomNotFound);
+
+        var member = await _db.RoomMembers.SingleOrDefaultAsync(
+            m => m.RoomId == roomId && m.AccountId == accountId, cancellationToken);
+        if (member is null)
+            return ApiResponse<RoomMemberResponse>.Fail(ApiCode.RoomNotMember);
+
+        var ownsCharacter = await _db.PlayerCharacters.AnyAsync(
+            c => c.AccountId == accountId && c.CharacterId == characterId && c.Quantity > 0,
+            cancellationToken);
+        if (!ownsCharacter)
+            return ApiResponse<RoomMemberResponse>.Fail(ApiCode.CharacterNotOwned);
+
+        member.SelectedCharacterId = characterId;
+        await _db.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+
+        return ApiResponse<RoomMemberResponse>.Success(new RoomMemberResponse
+        {
+            AccountId = member.AccountId,
+            Username = member.Username,
+            SelectedCharacterId = member.SelectedCharacterId
+        });
     }
 
     public async Task<ApiResponse<JoinRoomResponse>> JoinRoomAsync(int roomId, int accountId)

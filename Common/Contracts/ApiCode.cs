@@ -21,5 +21,6 @@ public enum ApiCode
     RoomNotMember,
     IncorrectOldPassword,
     PasswordUnchanged,
-    PasswordChangeConflict
+    PasswordChangeConflict,
+    CharacterNotOwned
 }

@@ -10,6 +10,7 @@ public class ApiResponse<T> where T : class
     {
         var (responseCode, message) = code switch
         {
+            ApiCode.CharacterNotOwned => ("20004", "你尚未拥有该角色"),
             ApiCode.IncorrectOldPassword => ("10006", "旧密码不正确"),
             ApiCode.PasswordUnchanged => ("10007", "新密码不能与旧密码相同"),
             ApiCode.PasswordChangeConflict => ("10008", "密码已发生变化，请使用当前密码重试"),

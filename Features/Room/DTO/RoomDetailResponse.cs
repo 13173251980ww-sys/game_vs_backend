@@ -20,5 +20,7 @@ public class RoomMemberResponse
 {
     public int AccountId { get; set; }
 
+    public int? SelectedCharacterId { get; set; }
+
     public string Username { get; set; } = "";
 }
