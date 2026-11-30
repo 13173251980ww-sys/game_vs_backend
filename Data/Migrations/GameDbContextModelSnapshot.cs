@@ -32,6 +32,9 @@ namespace game_vs_backend.Data.Migrations
                     b.Property<int>("Coins")
                         .HasColumnType("int");
 
+                    b.Property<int>("LossCount")
+                        .HasColumnType("int");
+
                     b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -43,6 +46,9 @@ namespace game_vs_backend.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(8)
                         .HasColumnType("varchar(8)");
+
+                    b.Property<int>("WinCount")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -118,6 +124,9 @@ namespace game_vs_backend.Data.Migrations
 
                     b.Property<Guid?>("BattleId")
                         .HasColumnType("char(36)");
+
+                    b.Property<int?>("BattleOutcome")
+                        .HasColumnType("int");
 
                     b.Property<int>("MaxPlayers")
                         .HasColumnType("int");

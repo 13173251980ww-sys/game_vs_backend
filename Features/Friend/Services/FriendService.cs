@@ -255,7 +255,9 @@ public class FriendService
             .Select(account => new FriendListItem
             {
                 AccountId = account.Id,
-                Username = account.Username
+                Username = account.Username,
+                WinCount = account.WinCount,
+                LossCount = account.LossCount
             })
             .ToArrayAsync();
 

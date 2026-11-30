@@ -10,4 +10,6 @@ public class FriendListItem
     public int AccountId { get; set; }
 
     public string Username { get; set; } = string.Empty;
+    public int WinCount { get; set; }
+    public int LossCount { get; set; }
 }
