@@ -8,6 +8,8 @@ public class Account : IUpdatedAt
     public string Username { get; set; } = "";
     public string PasswordHash { get; set; } = "";
     public int Coins { get; set; } = 0;
+    public int WinCount { get; set; }
+    public int LossCount { get; set; }
 
     public DateTime UpdatedAtUtc { get; set; }
 }

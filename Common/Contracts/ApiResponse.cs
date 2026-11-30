@@ -27,6 +27,8 @@ public class ApiResponse<T> where T : class
             ApiCode.RoomNotFull => ("20007", "房间未满，无法开始战斗"),
             ApiCode.RoomCharactersNotSelected => ("20008", "请等待两名玩家都选好角色"),
             ApiCode.RoomBattleAlreadyStarted => ("20009", "该房间已开始战斗"),
+            ApiCode.RoomBattleMismatch => ("20010", "对局编号与当前战斗不匹配"),
+            ApiCode.InvalidBattleOutcome => ("20011", "战斗结算结果不正确"),
             ApiCode.GachaPoolExhausted => ("30001", "卡池角色已集齐"),
             ApiCode.InsufficientCoins => ("30002","金币不足，无法进行抽卡"),
             ApiCode.CannotAddSelf => ("40001","不能添加自己为好友"),

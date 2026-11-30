@@ -27,5 +27,7 @@ public enum ApiCode
     RoomNotOwner,
     RoomNotFull,
     RoomCharactersNotSelected,
-    RoomBattleAlreadyStarted
+    RoomBattleAlreadyStarted,
+    RoomBattleMismatch,
+    InvalidBattleOutcome
 }
