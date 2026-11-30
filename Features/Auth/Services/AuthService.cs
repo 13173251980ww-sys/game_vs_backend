@@ -111,23 +111,6 @@ public class AuthService
         });
     }
 
-    public async Task<ApiResponse<BattleRecordResponse>> GetBattleRecordAsync(
-        int accountId, CancellationToken cancellationToken)
-    {
-        var record = await _db.Accounts
-            .Where(account => account.Id == accountId)
-            .Select(account => new BattleRecordResponse
-            {
-                WinCount = account.WinCount,
-                LossCount = account.LossCount
-            })
-            .SingleOrDefaultAsync(cancellationToken);
-
-        return record is null
-            ? ApiResponse<BattleRecordResponse>.Fail(ApiCode.Unauthorized)
-            : ApiResponse<BattleRecordResponse>.Success(record);
-    }
-
     public async Task<ApiResponse<LoginResponse>> LoginAsync(LoginRequest request)
     {
         var username = request.Username?.Trim();

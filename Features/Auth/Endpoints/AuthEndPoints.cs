@@ -8,8 +8,6 @@ public static class AuthEndPoints
     {
         app.MapPost("/api/auth/register", Register);
         app.MapPost("/api/auth/login", Login);
-        app.MapGet("/api/auth/me/battle-record", GetBattleRecord)
-            .RequireAuthorization();
         app.MapPost("/api/auth/change-password", ChangePassword)
             .RequireAuthorization();
     }
@@ -26,15 +24,6 @@ public static class AuthEndPoints
     private static async Task<IResult> Login(LoginRequest request, AuthService authService)
     {
         var response = await authService.LoginAsync(request);
-        return Results.Ok(response);
-    }
-
-    private static async Task<IResult> GetBattleRecord(
-        CurrentUser currentUser,
-        AuthService authService,
-        CancellationToken cancellationToken)
-    {
-        var response = await authService.GetBattleRecordAsync(currentUser.AccountId, cancellationToken);
         return Results.Ok(response);
     }
 

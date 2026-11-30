@@ -1,4 +1,5 @@
 using game_vs_backend.Common.Interfaces;
+using game_vs_backend.Features.Battle;
 
 namespace game_vs_backend.Features.Rooms;
 

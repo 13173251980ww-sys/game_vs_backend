@@ -1,4 +1,4 @@
-namespace game_vs_backend.Features.Auth;
+namespace game_vs_backend.Features.Battle;
 
 public class BattleRecordResponse
 {

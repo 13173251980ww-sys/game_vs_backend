@@ -1,6 +1,7 @@
 using game_vs_backend.Common;
 using Microsoft.EntityFrameworkCore;
 using game_vs_backend.Features.Auth;
+using game_vs_backend.Features.Battle;
 using game_vs_backend.Common.Exceptions;
 using game_vs_backend.Features.Character;
 using game_vs_backend.Features.Friend;
@@ -75,6 +76,7 @@ public class Program
         builder.Services.AddScoped<FriendService>();
         builder.Services.AddScoped<GachaService>();
         builder.Services.AddScoped<RoomService>();
+        builder.Services.AddScoped<BattleService>();
         builder.Services.AddScoped<WalletService>();
         builder.Services.AddScoped<CurrentUser>();
         builder.Services.AddScoped<JwtAuthEvents>();
@@ -102,6 +104,7 @@ public class Program
 
         app.MapAuthEndpoints();
         app.MapRoomEndpoints();
+        app.MapBattleEndpoints();
         app.MapWalletEndpoints();
         app.MapGachaEndpoints();
         app.MapCharacterEndpoints();

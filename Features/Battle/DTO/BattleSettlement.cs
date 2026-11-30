@@ -1,6 +1,4 @@
-using game_vs_backend.Features.Rooms;
-
-namespace game_vs_backend.Features.Room;
+namespace game_vs_backend.Features.Battle;
 
 public class BattleSettlement
 {

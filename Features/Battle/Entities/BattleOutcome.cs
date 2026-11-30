@@ -1,4 +1,4 @@
-namespace game_vs_backend.Features.Rooms;
+namespace game_vs_backend.Features.Battle;
 
 public enum BattleOutcome
 {
