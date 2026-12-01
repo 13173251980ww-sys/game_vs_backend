@@ -82,6 +82,7 @@ public class Program
         builder.Services.AddScoped<JwtAuthEvents>();
         
         builder.Services.AddSingleton<WebSocketConnectionManager>();
+        builder.Services.AddHostedService<BattleProbeService>();
         var app = builder.Build();
         app.UseExceptionHandler();
         

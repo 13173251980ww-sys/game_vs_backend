@@ -1,0 +1,11 @@
+﻿syntax = "proto3";
+
+package game_vs.battle;
+
+option csharp_namespace = "GameVs.Battle.Protocol";
+
+message BattleProbe{
+    uint32 frame =1;
+    sint32 move_x = 2;
+    sint32 move_z =3;
+}
