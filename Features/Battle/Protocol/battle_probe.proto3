@@ -6,19 +6,43 @@ option csharp_namespace = "GameVs.Battle.Protocol";
 
 message BattleJoin{
     string battle_id =1;
+    optional bool is_room_host = 2;
 }
 
 message BattleReady {
   string battle_id = 1;
 }
 
+message BattlePlayerInput{
+    uint32 target_frame = 1;
+    sint32 move_x = 2;
+    sint32 move_z =3;
+}
+
 message BattleClientMessage {
   oneof payload {
     BattleJoin join = 1;
     BattleReady ready = 2;
+    BattlePlayerInput input = 3;
   }
 }
 
 message BattleStart {
   string battle_id = 1;
+}
+
+message BattleFrame{
+    string battle_id = 1;
+    uint32 frame = 2;
+    sint32 host_move_x = 3;
+    sint32 host_move_z = 4;
+    sint32 guest_move_x = 5;
+    sint32 guest_move_z = 6;
+}
+
+message BattleServerMessage {
+  oneof payload {
+    BattleStart start = 1;
+    BattleFrame frame = 2;
+  }
 }
