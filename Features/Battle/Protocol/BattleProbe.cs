@@ -27,29 +27,36 @@ namespace GameVs.Battle.Protocol {
             "ChNiYXR0bGVfcHJvYmUucHJvdG8zEg5nYW1lX3ZzLmJhdHRsZSJLCgpCYXR0",
             "bGVKb2luEhEKCWJhdHRsZV9pZBgBIAEoCRIZCgxpc19yb29tX2hvc3QYAiAB",
             "KAhIAIgBAUIPCg1faXNfcm9vbV9ob3N0IiAKC0JhdHRsZVJlYWR5EhEKCWJh",
-            "dHRsZV9pZBgBIAEoCSJJChFCYXR0bGVQbGF5ZXJJbnB1dBIUCgx0YXJnZXRf",
-            "ZnJhbWUYASABKA0SDgoGbW92ZV94GAIgASgREg4KBm1vdmVfehgDIAEoESKu",
-            "AQoTQmF0dGxlQ2xpZW50TWVzc2FnZRIqCgRqb2luGAEgASgLMhouZ2FtZV92",
-            "cy5iYXR0bGUuQmF0dGxlSm9pbkgAEiwKBXJlYWR5GAIgASgLMhsuZ2FtZV92",
-            "cy5iYXR0bGUuQmF0dGxlUmVhZHlIABIyCgVpbnB1dBgDIAEoCzIhLmdhbWVf",
-            "dnMuYmF0dGxlLkJhdHRsZVBsYXllcklucHV0SABCCQoHcGF5bG9hZCIgCgtC",
-            "YXR0bGVTdGFydBIRCgliYXR0bGVfaWQYASABKAkihQEKC0JhdHRsZUZyYW1l",
-            "EhEKCWJhdHRsZV9pZBgBIAEoCRINCgVmcmFtZRgCIAEoDRITCgtob3N0X21v",
-            "dmVfeBgDIAEoERITCgtob3N0X21vdmVfehgEIAEoERIUCgxndWVzdF9tb3Zl",
-            "X3gYBSABKBESFAoMZ3Vlc3RfbW92ZV96GAYgASgRInwKE0JhdHRsZVNlcnZl",
-            "ck1lc3NhZ2USLAoFc3RhcnQYASABKAsyGy5nYW1lX3ZzLmJhdHRsZS5CYXR0",
-            "bGVTdGFydEgAEiwKBWZyYW1lGAIgASgLMhsuZ2FtZV92cy5iYXR0bGUuQmF0",
-            "dGxlRnJhbWVIAEIJCgdwYXlsb2FkQhmqAhZHYW1lVnMuQmF0dGxlLlByb3Rv",
-            "Y29sYgZwcm90bzM="));
+            "dHRsZV9pZBgBIAEoCSKtAQoRQmF0dGxlUGxheWVySW5wdXQSFAoMdGFyZ2V0",
+            "X2ZyYW1lGAEgASgNEg4KBm1vdmVfeBgCIAEoERIOCgZtb3ZlX3oYAyABKBES",
+            "FQoNZG9kZ2VfcHJlc3NlZBgEIAEoCBIWCg5hdHRhY2tfcHJlc3NlZBgFIAEo",
+            "CBIYChBmaXJlYmFsbF9wcmVzc2VkGAYgASgIEhkKEWZpcmViYWxsX3JlbGVh",
+            "c2VkGAcgASgIIq4BChNCYXR0bGVDbGllbnRNZXNzYWdlEioKBGpvaW4YASAB",
+            "KAsyGi5nYW1lX3ZzLmJhdHRsZS5CYXR0bGVKb2luSAASLAoFcmVhZHkYAiAB",
+            "KAsyGy5nYW1lX3ZzLmJhdHRsZS5CYXR0bGVSZWFkeUgAEjIKBWlucHV0GAMg",
+            "ASgLMiEuZ2FtZV92cy5iYXR0bGUuQmF0dGxlUGxheWVySW5wdXRIAEIJCgdw",
+            "YXlsb2FkIiAKC0JhdHRsZVN0YXJ0EhEKCWJhdHRsZV9pZBgBIAEoCSL5AgoL",
+            "QmF0dGxlRnJhbWUSEQoJYmF0dGxlX2lkGAEgASgJEg0KBWZyYW1lGAIgASgN",
+            "EhMKC2hvc3RfbW92ZV94GAMgASgREhMKC2hvc3RfbW92ZV96GAQgASgREhQK",
+            "DGd1ZXN0X21vdmVfeBgFIAEoERIUCgxndWVzdF9tb3ZlX3oYBiABKBESGgoS",
+            "aG9zdF9kb2RnZV9wcmVzc2VkGAcgASgIEhsKE2d1ZXN0X2RvZGdlX3ByZXNz",
+            "ZWQYCCABKAgSGwoTaG9zdF9hdHRhY2tfcHJlc3NlZBgJIAEoCBIcChRndWVz",
+            "dF9hdHRhY2tfcHJlc3NlZBgKIAEoCBIdChVob3N0X2ZpcmViYWxsX3ByZXNz",
+            "ZWQYCyABKAgSHgoWaG9zdF9maXJlYmFsbF9yZWxlYXNlZBgMIAEoCBIeChZn",
+            "dWVzdF9maXJlYmFsbF9wcmVzc2VkGA0gASgIEh8KF2d1ZXN0X2ZpcmViYWxs",
+            "X3JlbGVhc2VkGA4gASgIInwKE0JhdHRsZVNlcnZlck1lc3NhZ2USLAoFc3Rh",
+            "cnQYASABKAsyGy5nYW1lX3ZzLmJhdHRsZS5CYXR0bGVTdGFydEgAEiwKBWZy",
+            "YW1lGAIgASgLMhsuZ2FtZV92cy5iYXR0bGUuQmF0dGxlRnJhbWVIAEIJCgdw",
+            "YXlsb2FkQhmqAhZHYW1lVnMuQmF0dGxlLlByb3RvY29sYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::GameVs.Battle.Protocol.BattleJoin), global::GameVs.Battle.Protocol.BattleJoin.Parser, new[]{ "BattleId", "IsRoomHost" }, new[]{ "IsRoomHost" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameVs.Battle.Protocol.BattleReady), global::GameVs.Battle.Protocol.BattleReady.Parser, new[]{ "BattleId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::GameVs.Battle.Protocol.BattlePlayerInput), global::GameVs.Battle.Protocol.BattlePlayerInput.Parser, new[]{ "TargetFrame", "MoveX", "MoveZ" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameVs.Battle.Protocol.BattlePlayerInput), global::GameVs.Battle.Protocol.BattlePlayerInput.Parser, new[]{ "TargetFrame", "MoveX", "MoveZ", "DodgePressed", "AttackPressed", "FireballPressed", "FireballReleased" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameVs.Battle.Protocol.BattleClientMessage), global::GameVs.Battle.Protocol.BattleClientMessage.Parser, new[]{ "Join", "Ready", "Input" }, new[]{ "Payload" }, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameVs.Battle.Protocol.BattleStart), global::GameVs.Battle.Protocol.BattleStart.Parser, new[]{ "BattleId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::GameVs.Battle.Protocol.BattleFrame), global::GameVs.Battle.Protocol.BattleFrame.Parser, new[]{ "BattleId", "Frame", "HostMoveX", "HostMoveZ", "GuestMoveX", "GuestMoveZ" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::GameVs.Battle.Protocol.BattleFrame), global::GameVs.Battle.Protocol.BattleFrame.Parser, new[]{ "BattleId", "Frame", "HostMoveX", "HostMoveZ", "GuestMoveX", "GuestMoveZ", "HostDodgePressed", "GuestDodgePressed", "HostAttackPressed", "GuestAttackPressed", "HostFireballPressed", "HostFireballReleased", "GuestFireballPressed", "GuestFireballReleased" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::GameVs.Battle.Protocol.BattleServerMessage), global::GameVs.Battle.Protocol.BattleServerMessage.Parser, new[]{ "Start", "Frame" }, new[]{ "Payload" }, null, null, null)
           }));
     }
@@ -545,6 +552,10 @@ namespace GameVs.Battle.Protocol {
       targetFrame_ = other.targetFrame_;
       moveX_ = other.moveX_;
       moveZ_ = other.moveZ_;
+      dodgePressed_ = other.dodgePressed_;
+      attackPressed_ = other.attackPressed_;
+      fireballPressed_ = other.fireballPressed_;
+      fireballReleased_ = other.fireballReleased_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -590,6 +601,54 @@ namespace GameVs.Battle.Protocol {
       }
     }
 
+    /// <summary>Field number for the "dodge_pressed" field.</summary>
+    public const int DodgePressedFieldNumber = 4;
+    private bool dodgePressed_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool DodgePressed {
+      get { return dodgePressed_; }
+      set {
+        dodgePressed_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "attack_pressed" field.</summary>
+    public const int AttackPressedFieldNumber = 5;
+    private bool attackPressed_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool AttackPressed {
+      get { return attackPressed_; }
+      set {
+        attackPressed_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "fireball_pressed" field.</summary>
+    public const int FireballPressedFieldNumber = 6;
+    private bool fireballPressed_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool FireballPressed {
+      get { return fireballPressed_; }
+      set {
+        fireballPressed_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "fireball_released" field.</summary>
+    public const int FireballReleasedFieldNumber = 7;
+    private bool fireballReleased_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool FireballReleased {
+      get { return fireballReleased_; }
+      set {
+        fireballReleased_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -608,6 +667,10 @@ namespace GameVs.Battle.Protocol {
       if (TargetFrame != other.TargetFrame) return false;
       if (MoveX != other.MoveX) return false;
       if (MoveZ != other.MoveZ) return false;
+      if (DodgePressed != other.DodgePressed) return false;
+      if (AttackPressed != other.AttackPressed) return false;
+      if (FireballPressed != other.FireballPressed) return false;
+      if (FireballReleased != other.FireballReleased) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -618,6 +681,10 @@ namespace GameVs.Battle.Protocol {
       if (TargetFrame != 0) hash ^= TargetFrame.GetHashCode();
       if (MoveX != 0) hash ^= MoveX.GetHashCode();
       if (MoveZ != 0) hash ^= MoveZ.GetHashCode();
+      if (DodgePressed != false) hash ^= DodgePressed.GetHashCode();
+      if (AttackPressed != false) hash ^= AttackPressed.GetHashCode();
+      if (FireballPressed != false) hash ^= FireballPressed.GetHashCode();
+      if (FireballReleased != false) hash ^= FireballReleased.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -648,6 +715,22 @@ namespace GameVs.Battle.Protocol {
         output.WriteRawTag(24);
         output.WriteSInt32(MoveZ);
       }
+      if (DodgePressed != false) {
+        output.WriteRawTag(32);
+        output.WriteBool(DodgePressed);
+      }
+      if (AttackPressed != false) {
+        output.WriteRawTag(40);
+        output.WriteBool(AttackPressed);
+      }
+      if (FireballPressed != false) {
+        output.WriteRawTag(48);
+        output.WriteBool(FireballPressed);
+      }
+      if (FireballReleased != false) {
+        output.WriteRawTag(56);
+        output.WriteBool(FireballReleased);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -670,6 +753,22 @@ namespace GameVs.Battle.Protocol {
         output.WriteRawTag(24);
         output.WriteSInt32(MoveZ);
       }
+      if (DodgePressed != false) {
+        output.WriteRawTag(32);
+        output.WriteBool(DodgePressed);
+      }
+      if (AttackPressed != false) {
+        output.WriteRawTag(40);
+        output.WriteBool(AttackPressed);
+      }
+      if (FireballPressed != false) {
+        output.WriteRawTag(48);
+        output.WriteBool(FireballPressed);
+      }
+      if (FireballReleased != false) {
+        output.WriteRawTag(56);
+        output.WriteBool(FireballReleased);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -688,6 +787,18 @@ namespace GameVs.Battle.Protocol {
       }
       if (MoveZ != 0) {
         size += 1 + pb::CodedOutputStream.ComputeSInt32Size(MoveZ);
+      }
+      if (DodgePressed != false) {
+        size += 1 + 1;
+      }
+      if (AttackPressed != false) {
+        size += 1 + 1;
+      }
+      if (FireballPressed != false) {
+        size += 1 + 1;
+      }
+      if (FireballReleased != false) {
+        size += 1 + 1;
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -709,6 +820,18 @@ namespace GameVs.Battle.Protocol {
       }
       if (other.MoveZ != 0) {
         MoveZ = other.MoveZ;
+      }
+      if (other.DodgePressed != false) {
+        DodgePressed = other.DodgePressed;
+      }
+      if (other.AttackPressed != false) {
+        AttackPressed = other.AttackPressed;
+      }
+      if (other.FireballPressed != false) {
+        FireballPressed = other.FireballPressed;
+      }
+      if (other.FireballReleased != false) {
+        FireballReleased = other.FireballReleased;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -741,6 +864,22 @@ namespace GameVs.Battle.Protocol {
             MoveZ = input.ReadSInt32();
             break;
           }
+          case 32: {
+            DodgePressed = input.ReadBool();
+            break;
+          }
+          case 40: {
+            AttackPressed = input.ReadBool();
+            break;
+          }
+          case 48: {
+            FireballPressed = input.ReadBool();
+            break;
+          }
+          case 56: {
+            FireballReleased = input.ReadBool();
+            break;
+          }
         }
       }
     #endif
@@ -770,6 +909,22 @@ namespace GameVs.Battle.Protocol {
           }
           case 24: {
             MoveZ = input.ReadSInt32();
+            break;
+          }
+          case 32: {
+            DodgePressed = input.ReadBool();
+            break;
+          }
+          case 40: {
+            AttackPressed = input.ReadBool();
+            break;
+          }
+          case 48: {
+            FireballPressed = input.ReadBool();
+            break;
+          }
+          case 56: {
+            FireballReleased = input.ReadBool();
             break;
           }
         }
@@ -1365,6 +1520,14 @@ namespace GameVs.Battle.Protocol {
       hostMoveZ_ = other.hostMoveZ_;
       guestMoveX_ = other.guestMoveX_;
       guestMoveZ_ = other.guestMoveZ_;
+      hostDodgePressed_ = other.hostDodgePressed_;
+      guestDodgePressed_ = other.guestDodgePressed_;
+      hostAttackPressed_ = other.hostAttackPressed_;
+      guestAttackPressed_ = other.guestAttackPressed_;
+      hostFireballPressed_ = other.hostFireballPressed_;
+      hostFireballReleased_ = other.hostFireballReleased_;
+      guestFireballPressed_ = other.guestFireballPressed_;
+      guestFireballReleased_ = other.guestFireballReleased_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1446,6 +1609,102 @@ namespace GameVs.Battle.Protocol {
       }
     }
 
+    /// <summary>Field number for the "host_dodge_pressed" field.</summary>
+    public const int HostDodgePressedFieldNumber = 7;
+    private bool hostDodgePressed_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HostDodgePressed {
+      get { return hostDodgePressed_; }
+      set {
+        hostDodgePressed_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "guest_dodge_pressed" field.</summary>
+    public const int GuestDodgePressedFieldNumber = 8;
+    private bool guestDodgePressed_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool GuestDodgePressed {
+      get { return guestDodgePressed_; }
+      set {
+        guestDodgePressed_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "host_attack_pressed" field.</summary>
+    public const int HostAttackPressedFieldNumber = 9;
+    private bool hostAttackPressed_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HostAttackPressed {
+      get { return hostAttackPressed_; }
+      set {
+        hostAttackPressed_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "guest_attack_pressed" field.</summary>
+    public const int GuestAttackPressedFieldNumber = 10;
+    private bool guestAttackPressed_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool GuestAttackPressed {
+      get { return guestAttackPressed_; }
+      set {
+        guestAttackPressed_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "host_fireball_pressed" field.</summary>
+    public const int HostFireballPressedFieldNumber = 11;
+    private bool hostFireballPressed_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HostFireballPressed {
+      get { return hostFireballPressed_; }
+      set {
+        hostFireballPressed_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "host_fireball_released" field.</summary>
+    public const int HostFireballReleasedFieldNumber = 12;
+    private bool hostFireballReleased_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool HostFireballReleased {
+      get { return hostFireballReleased_; }
+      set {
+        hostFireballReleased_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "guest_fireball_pressed" field.</summary>
+    public const int GuestFireballPressedFieldNumber = 13;
+    private bool guestFireballPressed_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool GuestFireballPressed {
+      get { return guestFireballPressed_; }
+      set {
+        guestFireballPressed_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "guest_fireball_released" field.</summary>
+    public const int GuestFireballReleasedFieldNumber = 14;
+    private bool guestFireballReleased_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool GuestFireballReleased {
+      get { return guestFireballReleased_; }
+      set {
+        guestFireballReleased_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -1467,6 +1726,14 @@ namespace GameVs.Battle.Protocol {
       if (HostMoveZ != other.HostMoveZ) return false;
       if (GuestMoveX != other.GuestMoveX) return false;
       if (GuestMoveZ != other.GuestMoveZ) return false;
+      if (HostDodgePressed != other.HostDodgePressed) return false;
+      if (GuestDodgePressed != other.GuestDodgePressed) return false;
+      if (HostAttackPressed != other.HostAttackPressed) return false;
+      if (GuestAttackPressed != other.GuestAttackPressed) return false;
+      if (HostFireballPressed != other.HostFireballPressed) return false;
+      if (HostFireballReleased != other.HostFireballReleased) return false;
+      if (GuestFireballPressed != other.GuestFireballPressed) return false;
+      if (GuestFireballReleased != other.GuestFireballReleased) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1480,6 +1747,14 @@ namespace GameVs.Battle.Protocol {
       if (HostMoveZ != 0) hash ^= HostMoveZ.GetHashCode();
       if (GuestMoveX != 0) hash ^= GuestMoveX.GetHashCode();
       if (GuestMoveZ != 0) hash ^= GuestMoveZ.GetHashCode();
+      if (HostDodgePressed != false) hash ^= HostDodgePressed.GetHashCode();
+      if (GuestDodgePressed != false) hash ^= GuestDodgePressed.GetHashCode();
+      if (HostAttackPressed != false) hash ^= HostAttackPressed.GetHashCode();
+      if (GuestAttackPressed != false) hash ^= GuestAttackPressed.GetHashCode();
+      if (HostFireballPressed != false) hash ^= HostFireballPressed.GetHashCode();
+      if (HostFireballReleased != false) hash ^= HostFireballReleased.GetHashCode();
+      if (GuestFireballPressed != false) hash ^= GuestFireballPressed.GetHashCode();
+      if (GuestFireballReleased != false) hash ^= GuestFireballReleased.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1522,6 +1797,38 @@ namespace GameVs.Battle.Protocol {
         output.WriteRawTag(48);
         output.WriteSInt32(GuestMoveZ);
       }
+      if (HostDodgePressed != false) {
+        output.WriteRawTag(56);
+        output.WriteBool(HostDodgePressed);
+      }
+      if (GuestDodgePressed != false) {
+        output.WriteRawTag(64);
+        output.WriteBool(GuestDodgePressed);
+      }
+      if (HostAttackPressed != false) {
+        output.WriteRawTag(72);
+        output.WriteBool(HostAttackPressed);
+      }
+      if (GuestAttackPressed != false) {
+        output.WriteRawTag(80);
+        output.WriteBool(GuestAttackPressed);
+      }
+      if (HostFireballPressed != false) {
+        output.WriteRawTag(88);
+        output.WriteBool(HostFireballPressed);
+      }
+      if (HostFireballReleased != false) {
+        output.WriteRawTag(96);
+        output.WriteBool(HostFireballReleased);
+      }
+      if (GuestFireballPressed != false) {
+        output.WriteRawTag(104);
+        output.WriteBool(GuestFireballPressed);
+      }
+      if (GuestFireballReleased != false) {
+        output.WriteRawTag(112);
+        output.WriteBool(GuestFireballReleased);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1556,6 +1863,38 @@ namespace GameVs.Battle.Protocol {
         output.WriteRawTag(48);
         output.WriteSInt32(GuestMoveZ);
       }
+      if (HostDodgePressed != false) {
+        output.WriteRawTag(56);
+        output.WriteBool(HostDodgePressed);
+      }
+      if (GuestDodgePressed != false) {
+        output.WriteRawTag(64);
+        output.WriteBool(GuestDodgePressed);
+      }
+      if (HostAttackPressed != false) {
+        output.WriteRawTag(72);
+        output.WriteBool(HostAttackPressed);
+      }
+      if (GuestAttackPressed != false) {
+        output.WriteRawTag(80);
+        output.WriteBool(GuestAttackPressed);
+      }
+      if (HostFireballPressed != false) {
+        output.WriteRawTag(88);
+        output.WriteBool(HostFireballPressed);
+      }
+      if (HostFireballReleased != false) {
+        output.WriteRawTag(96);
+        output.WriteBool(HostFireballReleased);
+      }
+      if (GuestFireballPressed != false) {
+        output.WriteRawTag(104);
+        output.WriteBool(GuestFireballPressed);
+      }
+      if (GuestFireballReleased != false) {
+        output.WriteRawTag(112);
+        output.WriteBool(GuestFireballReleased);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1583,6 +1922,30 @@ namespace GameVs.Battle.Protocol {
       }
       if (GuestMoveZ != 0) {
         size += 1 + pb::CodedOutputStream.ComputeSInt32Size(GuestMoveZ);
+      }
+      if (HostDodgePressed != false) {
+        size += 1 + 1;
+      }
+      if (GuestDodgePressed != false) {
+        size += 1 + 1;
+      }
+      if (HostAttackPressed != false) {
+        size += 1 + 1;
+      }
+      if (GuestAttackPressed != false) {
+        size += 1 + 1;
+      }
+      if (HostFireballPressed != false) {
+        size += 1 + 1;
+      }
+      if (HostFireballReleased != false) {
+        size += 1 + 1;
+      }
+      if (GuestFireballPressed != false) {
+        size += 1 + 1;
+      }
+      if (GuestFireballReleased != false) {
+        size += 1 + 1;
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1613,6 +1976,30 @@ namespace GameVs.Battle.Protocol {
       }
       if (other.GuestMoveZ != 0) {
         GuestMoveZ = other.GuestMoveZ;
+      }
+      if (other.HostDodgePressed != false) {
+        HostDodgePressed = other.HostDodgePressed;
+      }
+      if (other.GuestDodgePressed != false) {
+        GuestDodgePressed = other.GuestDodgePressed;
+      }
+      if (other.HostAttackPressed != false) {
+        HostAttackPressed = other.HostAttackPressed;
+      }
+      if (other.GuestAttackPressed != false) {
+        GuestAttackPressed = other.GuestAttackPressed;
+      }
+      if (other.HostFireballPressed != false) {
+        HostFireballPressed = other.HostFireballPressed;
+      }
+      if (other.HostFireballReleased != false) {
+        HostFireballReleased = other.HostFireballReleased;
+      }
+      if (other.GuestFireballPressed != false) {
+        GuestFireballPressed = other.GuestFireballPressed;
+      }
+      if (other.GuestFireballReleased != false) {
+        GuestFireballReleased = other.GuestFireballReleased;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1657,6 +2044,38 @@ namespace GameVs.Battle.Protocol {
             GuestMoveZ = input.ReadSInt32();
             break;
           }
+          case 56: {
+            HostDodgePressed = input.ReadBool();
+            break;
+          }
+          case 64: {
+            GuestDodgePressed = input.ReadBool();
+            break;
+          }
+          case 72: {
+            HostAttackPressed = input.ReadBool();
+            break;
+          }
+          case 80: {
+            GuestAttackPressed = input.ReadBool();
+            break;
+          }
+          case 88: {
+            HostFireballPressed = input.ReadBool();
+            break;
+          }
+          case 96: {
+            HostFireballReleased = input.ReadBool();
+            break;
+          }
+          case 104: {
+            GuestFireballPressed = input.ReadBool();
+            break;
+          }
+          case 112: {
+            GuestFireballReleased = input.ReadBool();
+            break;
+          }
         }
       }
     #endif
@@ -1698,6 +2117,38 @@ namespace GameVs.Battle.Protocol {
           }
           case 48: {
             GuestMoveZ = input.ReadSInt32();
+            break;
+          }
+          case 56: {
+            HostDodgePressed = input.ReadBool();
+            break;
+          }
+          case 64: {
+            GuestDodgePressed = input.ReadBool();
+            break;
+          }
+          case 72: {
+            HostAttackPressed = input.ReadBool();
+            break;
+          }
+          case 80: {
+            GuestAttackPressed = input.ReadBool();
+            break;
+          }
+          case 88: {
+            HostFireballPressed = input.ReadBool();
+            break;
+          }
+          case 96: {
+            HostFireballReleased = input.ReadBool();
+            break;
+          }
+          case 104: {
+            GuestFireballPressed = input.ReadBool();
+            break;
+          }
+          case 112: {
+            GuestFireballReleased = input.ReadBool();
             break;
           }
         }
