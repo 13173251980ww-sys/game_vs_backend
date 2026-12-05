@@ -1,6 +1,6 @@
 using game_vs_backend.Common.Authentication;
 
-namespace game_vs_backend.Features.Battle;
+namespace game_vs_backend.Features.Battle.Endpoints;
 
 public static class BattleEndpoints
 {

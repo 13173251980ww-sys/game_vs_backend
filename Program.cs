@@ -1,10 +1,8 @@
-using game_vs_backend.Common;
 using Microsoft.EntityFrameworkCore;
 using game_vs_backend.Features.Auth;
 using game_vs_backend.Features.Battle;
 using game_vs_backend.Common.Exceptions;
 using game_vs_backend.Features.Character;
-using game_vs_backend.Features.Friend;
 using game_vs_backend.Features.Gacha;
 using game_vs_backend.Features.Room;
 using game_vs_backend.Features.Wallet;
@@ -15,6 +13,7 @@ using game_vs_backend.Common.WebSockets;
 using game_vs_backend.Data.Interceptors;
 using game_vs_backend.Features.Friend.Endpoints;
 using game_vs_backend.Features.Friend.Services;
+using game_vs_backend.Features.Battle.Endpoints;
 
 namespace game_vs_backend;
 
@@ -60,10 +59,8 @@ public class Program
                 };
             });
         
-        // Add services to the container.
         builder.Services.AddAuthorization();
         
-        // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
         
@@ -82,11 +79,10 @@ public class Program
         builder.Services.AddScoped<JwtAuthEvents>();
         
         builder.Services.AddSingleton<WebSocketConnectionManager>();
-        builder.Services.AddHostedService<BattleProbeService>();
+        builder.Services.AddHostedService<BattleKCPService>();
         var app = builder.Build();
         app.UseExceptionHandler();
         
-        // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())
         {
             app.UseSwagger();

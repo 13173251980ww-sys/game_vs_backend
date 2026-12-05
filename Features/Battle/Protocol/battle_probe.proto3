@@ -4,57 +4,64 @@ package game_vs.battle;
 
 option csharp_namespace = "GameVs.Battle.Protocol";
 
-message BattleJoin{
-    string battle_id =1;
-    optional bool is_room_host = 2;
+message BattleJoin {
+  string battle_id = 1;
+  optional bool is_room_host = 2;
 }
 
 message BattleReady {
   string battle_id = 1;
 }
 
-message BattlePlayerInput{
-    uint32 target_frame = 1;
-    sint32 move_x = 2;
-    sint32 move_z =3;
-    bool dodge_pressed =4;
-    bool attack_pressed = 5;
-    bool fireball_pressed = 6;
-    bool fireball_released = 7;
+message BattleStart {
+  string battle_id = 1;
+}
+
+message PlayerInput {
+  uint32 frame_index = 1;
+
+  sint32 move_x = 2;
+  sint32 move_z = 3;
+
+  bool dodge_pressed = 4;
+  bool attack_pressed = 5;
+  bool fireball_pressed = 6;
+  bool fireball_released = 7;
+  int32 player_id = 8;
 }
 
 message BattleClientMessage {
   oneof payload {
     BattleJoin join = 1;
     BattleReady ready = 2;
-    BattlePlayerInput input = 3;
+    PlayerInput input = 3;
   }
 }
 
-message BattleStart {
+message FrameData {
   string battle_id = 1;
+  uint32 frame_index = 2;
+  map<int32, PlayerInput> inputs = 3;
 }
 
-message BattleFrame{
-    string battle_id = 1;
-    uint32 frame = 2;
-    sint32 host_move_x = 3;
-    sint32 host_move_z = 4;
-    sint32 guest_move_x = 5;
-    sint32 guest_move_z = 6;
-    bool host_dodge_pressed = 7;
-    bool guest_dodge_pressed = 8;
-    bool host_attack_pressed = 9;
-    bool guest_attack_pressed = 10;
-    bool host_fireball_pressed = 11;
-    bool host_fireball_released = 12;
-    bool guest_fireball_pressed = 13;
-    bool guest_fireball_released = 14;
+message PlayerState {
+  int32 hp = 1;
+  float x = 2;
+  float y = 3;
+  float z = 4;
+  int32 speed = 5;
+}
+
+message GameState {
+  string battle_id = 1;
+  uint32 frame_index = 2;
+  map<int32, PlayerState> players = 3;
 }
 
 message BattleServerMessage {
+  reserved 2;
   oneof payload {
     BattleStart start = 1;
-    BattleFrame frame = 2;
+    FrameData frame = 3;
   }
 }
