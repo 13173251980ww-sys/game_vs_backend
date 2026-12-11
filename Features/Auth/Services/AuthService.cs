@@ -5,6 +5,9 @@ using MySqlConnector;
 
 namespace game_vs_backend.Features.Auth;
 
+/// <summary>
+/// 处理账号注册、密码验证和登录会话相关业务。
+/// </summary>
 public class AuthService
 {
     private readonly GameDbContext _db;
@@ -16,6 +19,9 @@ public class AuthService
         _jwtTokenService = jwtTokenService;
     }
 
+    /// <summary>
+    /// 校验注册信息和用户名，保存密码哈希后创建账号。
+    /// </summary>
     public async Task<ApiResponse<RegisterResponse>> RegisterAsync(RegisterRequest request)
     {
         var username = request.Username?.Trim();
@@ -58,6 +64,9 @@ public class AuthService
         });
     }
 
+    /// <summary>
+    /// 验证原密码并更新密码哈希，处理并发修改。
+    /// </summary>
     public async Task<ApiResponse<ChangePasswordResponse>> ChangePasswordAsync(
         ChangePasswordRequest request,
         int accountId,
@@ -111,6 +120,9 @@ public class AuthService
         });
     }
 
+    /// <summary>
+    /// 验证用户名和密码，成功后返回账号信息和访问令牌。
+    /// </summary>
     public async Task<ApiResponse<LoginResponse>> LoginAsync(LoginRequest request)
     {
         var username = request.Username?.Trim();

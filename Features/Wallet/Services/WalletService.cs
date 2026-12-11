@@ -3,6 +3,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace game_vs_backend.Features.Wallet;
 
+/// <summary>
+/// 处理账号金币余额相关业务。
+/// </summary>
 public class WalletService
 {
     private readonly GameDbContext _db;
@@ -12,6 +15,9 @@ public class WalletService
         _db = db;
     }
 
+    /// <summary>
+    /// 查询账号当前金币余额。
+    /// </summary>
     public async Task<ApiResponse<WalletResponse>> GetCoinsAsync(int accountId)
     {
         //查询金钱
@@ -31,6 +37,9 @@ public class WalletService
         return ApiResponse<WalletResponse>.Success(wallet);
     }
 
+    /// <summary>
+    /// 为账号增加金币并返回余额。
+    /// </summary>
     public async Task<ApiResponse<WalletResponse>> AddCoinsAsync(int accountId)
     {
         const int coinsToGrant = 100;

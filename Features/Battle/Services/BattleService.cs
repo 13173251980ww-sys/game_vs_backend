@@ -8,6 +8,9 @@ using Microsoft.Extensions.Options;
 
 namespace game_vs_backend.Features.Battle;
 
+/// <summary>
+/// 处理房间对局的创建、结算和结束流程。
+/// </summary>
 public class BattleService
 {
     private readonly GameDbContext _db;
@@ -22,6 +25,9 @@ public class BattleService
         _characterOptions = characterOptions.Value;
     }
 
+    /// <summary>
+    /// 验证房间状态并创建对局。
+    /// </summary>
     public async Task<ApiResponse<StartBattleResponse>> StartBattleAsync(
         int roomId, int accountId, CancellationToken cancellationToken)
     {
@@ -80,6 +86,9 @@ public class BattleService
         });
     }
 
+    /// <summary>
+    /// 处理对局结果与战绩结算。
+    /// </summary>
     public async Task<ApiResponse<BattleSettlement>> SettleBattleAsync(
         int roomId, BattleSettlement request, int accountId, CancellationToken cancellationToken)
     {
@@ -151,6 +160,9 @@ public class BattleService
         return ApiResponse<BattleSettlement>.Success(request);
     }
 
+    /// <summary>
+    /// 结束房间当前对局并通知房间成员。
+    /// </summary>
     public async Task<ApiResponse<BattleEndedNotification>> EndBattleAsync(
         int roomId, Guid battleId, int accountId, CancellationToken cancellationToken)
     {
@@ -193,7 +205,6 @@ public class BattleService
         var message = new WebSocketMessage<BattleEndedNotification>
         {
             Type = "battle.ended",
-            RequestId = "",
             Payload = ended
         };
         foreach (int memberId in memberIds)
@@ -205,6 +216,9 @@ public class BattleService
         return ApiResponse<BattleEndedNotification>.Success(ended);
     }
 
+    /// <summary>
+    /// 查询当前账号的战绩信息。
+    /// </summary>
     public async Task<ApiResponse<BattleRecordResponse>> GetBattleRecordAsync(
         int accountId, CancellationToken cancellationToken)
     {

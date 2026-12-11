@@ -5,6 +5,9 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace game_vs_backend.Features.Auth;
 
+/// <summary>
+/// 根据账号信息签发 JWT 访问令牌。
+/// </summary>
 public class JwtTokenService
 {
     private readonly IConfiguration _configuration;
@@ -14,6 +17,9 @@ public class JwtTokenService
         _configuration = configuration;
     }
 
+    /// <summary>
+    /// 根据账号信息和配置签发带有效期的 JWT。
+    /// </summary>
     public string CreateToken(Account account)
     {
         var signingKeyBase64 = _configuration["Jwt:SigningKey"]

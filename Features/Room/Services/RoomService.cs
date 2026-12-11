@@ -9,6 +9,9 @@ using game_vs_backend.Features.Rooms.DTO;
 
 namespace game_vs_backend.Features.Room;
 
+/// <summary>
+/// 处理房间成员、选角和房间聊天等业务。
+/// </summary>
 public class RoomService
 {
     private readonly GameDbContext _db;
@@ -23,6 +26,9 @@ public class RoomService
         _characterOptions = characterOptions.Value;
     }
 
+    /// <summary>
+    /// 创建房间并处理房主成员信息。
+    /// </summary>
     public async Task<ApiResponse<CreateRoomResponse>> CreateRoomAsync(CreateRoomRequest? request, int ownerId)
     {
         //根据账号ID查询数据库中的账号
@@ -77,6 +83,9 @@ public class RoomService
         return ApiResponse<CreateRoomResponse>.Success(response);
     }
 
+    /// <summary>
+    /// 查询可展示的房间列表。
+    /// </summary>
     public async Task<ApiResponse<RoomListResponse>> GetRoomsAsync()
     {
         //查询房间，按房间 ID 排序，并生成返回给客户端的数据
@@ -100,6 +109,9 @@ public class RoomService
         return ApiResponse<RoomListResponse>.Success(response);
     }
 
+    /// <summary>
+    /// 验证成员身份并获取房间详情。
+    /// </summary>
     public async Task<ApiResponse<RoomDetailResponse>> GetRoomDetailAsync(int roomId, int accountId)
     {
         var response = await _db.Rooms
@@ -139,6 +151,9 @@ public class RoomService
         return ApiResponse<RoomDetailResponse>.Success(response);
     }
 
+    /// <summary>
+    /// 更新房间成员选择的角色。
+    /// </summary>
     public async Task<ApiResponse<RoomMemberResponse>> SelectCharacterAsync(
         int roomId, int accountId, int characterId, CancellationToken cancellationToken)
     {
@@ -190,6 +205,9 @@ public class RoomService
         });
     }
 
+    /// <summary>
+    /// 锁定房间并检查空位，满足条件时添加成员。
+    /// </summary>
     public async Task<ApiResponse<JoinRoomResponse>> JoinRoomAsync(int roomId, int accountId)
     {
         //检验账号是否存在
@@ -274,6 +292,9 @@ public class RoomService
         return ApiResponse<JoinRoomResponse>.Success(response);
     }
 
+    /// <summary>
+    /// 处理成员离开以及房间后续状态。
+    /// </summary>
     public async Task<ApiResponse<LeaveRoomResponse>> LeaveRoomAsync(int roomId, int accountId)
     {
         //开启事务
@@ -354,6 +375,9 @@ public class RoomService
         });
     }
     
+    /// <summary>
+    /// 验证成员身份并查询房间历史消息。
+    /// </summary>
     public async Task<ApiResponse<RoomChatHistoryResponse>> GetChatHistoryAsync(
         int roomId,
         int accountId,
@@ -407,6 +431,9 @@ public class RoomService
         });
     }
 
+    /// <summary>
+    /// 校验并保存聊天消息，再向房间成员推送。
+    /// </summary>
     public async Task<bool> SendChatAsync(
         int accountId,
         SendRoomChatRequest request,
@@ -459,7 +486,6 @@ public class RoomService
         var message = new WebSocketMessage<RoomChatNotification>
         {
             Type = "room.chat.received",
-            RequestId = "",
             Payload = notification
         };
 

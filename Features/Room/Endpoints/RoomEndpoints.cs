@@ -3,8 +3,14 @@ using game_vs_backend.Features.Rooms;
 
 namespace game_vs_backend.Features.Room;
 
+/// <summary>
+/// 注册房间管理、选角和聊天历史接口。
+/// </summary>
 public static class RoomEndpoints
 {
+    /// <summary>
+    /// 注册房间相关 HTTP 路由。
+    /// </summary>
     public static void MapRoomEndpoints(this WebApplication app)
     {
         app.MapPost("/api/rooms", CreateRoom)
@@ -29,6 +35,9 @@ public static class RoomEndpoints
             .RequireAuthorization();
     }
 
+    /// <summary>
+    /// 为当前用户创建房间。
+    /// </summary>
     private static async Task<IResult> CreateRoom(
         CreateRoomRequest? request,
         CurrentUser currentUser,
@@ -41,6 +50,9 @@ public static class RoomEndpoints
             : Results.Ok(response);
     }
 
+    /// <summary>
+    /// 获取房间列表。
+    /// </summary>
     private static async Task<IResult> GetRooms(
         RoomService roomService)
     {
@@ -49,6 +61,9 @@ public static class RoomEndpoints
         return Results.Ok(response);
     }
 
+    /// <summary>
+    /// 获取当前用户所在房间的详情。
+    /// </summary>
     private static async Task<IResult> GetRoomDetail(
         int roomId,
         CurrentUser currentUser,
@@ -59,6 +74,9 @@ public static class RoomEndpoints
         return Results.Ok(response);
     }
 
+    /// <summary>
+    /// 更新当前房间成员选择的角色。
+    /// </summary>
     private static async Task<IResult> SelectCharacter(
         int roomId,
         SelectRoomCharacterRequest request,
@@ -72,6 +90,9 @@ public static class RoomEndpoints
         return Results.Ok(response);
     }
 
+    /// <summary>
+    /// 获取房间聊天历史。
+    /// </summary>
     private static async Task<IResult> GetChatHistory(
         int roomId,
         CurrentUser currentUser,
@@ -84,6 +105,9 @@ public static class RoomEndpoints
         return Results.Ok(response);
     }
 
+    /// <summary>
+    /// 请求将当前用户加入指定房间。
+    /// </summary>
     private static async Task<IResult> JoinRoom(
         int roomId,
         CurrentUser currentUser,
@@ -94,6 +118,9 @@ public static class RoomEndpoints
         return Results.Ok(response);
     }
 
+    /// <summary>
+    /// 请求当前用户离开指定房间。
+    /// </summary>
     private static async Task<IResult> LeaveRoom(
         int roomId,
         CurrentUser currentUser,

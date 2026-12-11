@@ -6,6 +6,9 @@ using Microsoft.Extensions.Options;
 
 namespace game_vs_backend.Features.Gacha;
 
+/// <summary>
+/// 在事务中处理抽卡、角色发放和金币扣除。
+/// </summary>
 public class GachaService
 {
     private readonly GameDbContext _db;
@@ -17,6 +20,9 @@ public class GachaService
         _options = options;
     }
 
+    /// <summary>
+    /// 在事务中检查余额和角色持有情况，抽取角色并扣除金币。
+    /// </summary>
     public async Task<ApiResponse<GachaDrawResponse>> DrawAsync(int accountId)
     {
         //获取卡池配置
@@ -31,6 +37,7 @@ public class GachaService
         }
 
         //开启事务
+        // 将金币扣除与角色发放放在同一事务中提交。
         await using var transaction = await _db.Database
             .BeginTransactionAsync(IsolationLevel.ReadCommitted);
 
@@ -52,6 +59,7 @@ public class GachaService
             .Select(character => character.CharacterId)
             .ToArrayAsync();
         //排除已拥有的角色
+        // 从配置卡池中排除当前账号已经拥有的角色。
         var availableIds = pool.CharacterIds.Except(ownedIds).ToArray();
 
         if (account.Coins < pool.DrawCost)

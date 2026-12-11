@@ -4,11 +4,17 @@ using kcp2k;
 
 namespace game_vs_backend.Features.Battle;
 
+/// <summary>
+/// 接收战斗 KCP 消息，收集双方输入并广播战斗帧。
+/// </summary>
 public class BattleKCPService : BackgroundService
 {
     private const int HostPlayerId = 1;
     private const int GuestPlayerId = 2;
 
+    /// <summary>
+    /// 启动 KCP 服务，处理入局、就绪和战斗输入消息。
+    /// </summary>
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         var joinedBattles = new Dictionary<int, (Guid BattleId, bool IsReady, int PlayerId)>();
@@ -95,6 +101,7 @@ public class BattleKCPService : BackgroundService
 
                         input.PlayerId = connection.PlayerId;
                         var battleId = connection.BattleId;
+                        // 使用对局 ID 和帧号，将双方同一帧输入归到一起。
                         var key = (battleId, input.FrameIndex);
 
                         if (!inputsByFrame.TryGetValue(key, out var frame))
@@ -107,6 +114,7 @@ public class BattleKCPService : BackgroundService
                             inputsByFrame.Add(key, frame);
                         }
 
+                        // 忽略重复输入，等待两名玩家的输入齐全后广播。
                         if (!frame.Inputs.TryAdd(input.PlayerId, input) || frame.Inputs.Count != 2)
                             return;
 

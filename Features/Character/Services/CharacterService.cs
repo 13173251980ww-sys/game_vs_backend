@@ -3,6 +3,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace game_vs_backend.Features.Character;
 
+/// <summary>
+/// 查询玩家已拥有的角色及其数量。
+/// </summary>
 public class CharacterService
 {
     private readonly GameDbContext _db;
@@ -12,6 +15,9 @@ public class CharacterService
         _db = db;
     }
 
+    /// <summary>
+    /// 查询指定账号拥有的角色和数量。
+    /// </summary>
     public async Task<ApiResponse<OwnedCharactersResponse>> GetOwnedCharactersAsync(int accountId)
     {
         //获取账号拥有的角色及数量
@@ -29,6 +35,9 @@ public class CharacterService
             new OwnedCharactersResponse { Characters = characters });
     }
 
+    /// <summary>
+    /// 查询指定账号的角色数量信息。
+    /// </summary>
     public async Task<ApiResponse<CharacterCountResponse>> GetCharacterCountAsync(int accountId)
     {
         //获取卡池数量

@@ -4,6 +4,9 @@ using Microsoft.EntityFrameworkCore;
 namespace game_vs_backend.Features.Friend.Services;
 using Common.WebSockets;
 
+/// <summary>
+/// 处理玩家搜索、好友申请和好友关系查询。
+/// </summary>
 public class FriendService
 {
     private readonly GameDbContext _db;
@@ -17,6 +20,9 @@ public class FriendService
         _connectionManager = connectionManager;
     }
 
+    /// <summary>
+    /// 按用户名关键字查询其他玩家。
+    /// </summary>
     public async Task<ApiResponse<FriendSearchResponse>> SearchPlayersAsync(string? keyword, int accountId)
     {
         //模糊搜索
@@ -40,6 +46,9 @@ public class FriendService
         return ApiResponse<FriendSearchResponse>.Success(new FriendSearchResponse { Players = players });
     }
 
+    /// <summary>
+    /// 校验双方关系，保存好友申请并尝试推送通知。
+    /// </summary>
     public async Task<ApiResponse<SendFriendResponse>> SendRequestAsync(SendFriendRequest request, int senderId)
     {
         int receiverId = request.ReceiverId;
@@ -120,10 +129,10 @@ public class FriendService
         var message = new WebSocketMessage<FriendRequestNotification>
         {
             Type = "friend.request.received",
-            RequestId = "",
             Payload = notification
         };
         
+        // 申请已持久化；在线推送失败不影响已保存的申请。
         await _connectionManager.TrySendAsync(receiverId, message);
 
         var response = new SendFriendResponse
@@ -136,6 +145,9 @@ public class FriendService
         return ApiResponse<SendFriendResponse>.Success(response);
     }
 
+    /// <summary>
+    /// 查询当前账号收到的待处理好友申请。
+    /// </summary>
     public async Task<ApiResponse<GetFriendResponse>> GetRequestsAsync(int accountId)
     {
         var requests = await (
@@ -161,6 +173,9 @@ public class FriendService
         return ApiResponse<GetFriendResponse>.Success(response);
     }
 
+    /// <summary>
+    /// 确认接收方和待处理状态，接受申请并通知申请人。
+    /// </summary>
     public async Task<ApiResponse<AcceptFriendResponse>> AcceptRequestAsync(int requestId, int accountId)
     {
         // 在更新前确认接收方，并查询推送需要的信息。
@@ -201,7 +216,6 @@ public class FriendService
         var message = new WebSocketMessage<FriendRequestAcceptedNotification>
         {
             Type = "friend.request.accepted",
-            RequestId = "",
             Payload = new FriendRequestAcceptedNotification
             {
                 FriendRequestId = requestId,
@@ -215,6 +229,9 @@ public class FriendService
         return ApiResponse<AcceptFriendResponse>.Success(new AcceptFriendResponse { RequestId = requestId });
     }
 
+    /// <summary>
+    /// 确认接收方和待处理状态，将申请标记为已拒绝。
+    /// </summary>
     public async Task<ApiResponse<RejectFriendResponse>> RejectRequestAsync(int requestId, int accountId)
     {
         var updatedAtUtc = DateTime.UtcNow;
@@ -235,6 +252,9 @@ public class FriendService
         return ApiResponse<RejectFriendResponse>.Success(new RejectFriendResponse { RequestId = requestId });
     }
 
+    /// <summary>
+    /// 查询账号已建立的好友关系。
+    /// </summary>
     public async Task<ApiResponse<FriendListResponse>> GetFriendsAsync(int accountId)
     {
         //查询已接收的请求，取出对方的好友ID

@@ -5,6 +5,9 @@ using game_vs_backend.Common.Contracts;
 
 namespace game_vs_backend.Common.WebSockets;
 
+/// <summary>
+/// 封装单个 WebSocket 连接的收发与生命周期。
+/// </summary>
 public class WebSocketConnection
 {
     private static readonly JsonSerializerOptions JsonOptions =
@@ -27,6 +30,9 @@ public class WebSocketConnection
     /// <param name="message">消息</param>
     /// <param name="cancellationToken"></param>
     /// <typeparam name="T">消息类型</typeparam>
+    /// <summary>
+    /// 序列化并发送一条消息。
+    /// </summary>
     public async Task SendAsync<T>(
         WebSocketMessage<T> message,
         CancellationToken cancellationToken)
@@ -59,6 +65,9 @@ public class WebSocketConnection
     /// <typeparam name="T">消息类型</typeparam>
     /// <returns></returns>
     /// <exception cref="JsonException"></exception>
+    /// <summary>
+    /// 接收消息并按指定类型解析。
+    /// </summary>
     public async Task<WebSocketMessage<T>?> ReceiveAsync<T>(
         CancellationToken cancellationToken)
     {
@@ -86,6 +95,9 @@ public class WebSocketConnection
     /// </summary>
     /// <param name="cancellationToken"></param>
     /// <returns></returns>
+    /// <summary>
+    /// 读取完整的 WebSocket 文本消息。
+    /// </summary>
     private async Task<string?> ReceiveTextAsync(CancellationToken cancellationToken)
     {
         var buffer = new byte[4096];
@@ -134,6 +146,9 @@ public class WebSocketConnection
         }
     }
 
+    /// <summary>
+    /// 关闭 WebSocket 输出连接。
+    /// </summary>
     private async Task CloseOutputAsync(
         WebSocketCloseStatus status,
         string description,

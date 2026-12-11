@@ -7,13 +7,22 @@ using game_vs_backend.Features.Rooms.DTO;
 
 namespace game_vs_backend.Common.WebSockets;
 
+/// <summary>
+/// 处理 WebSocket 连接及客户端实时消息。
+/// </summary>
 public static class WebSocketEndpoints
 {
+    /// <summary>
+    /// 注册 WebSocket 服务入口。
+    /// </summary>
     public static void MapWebSocketEndpoints(this WebApplication app)
     {
         app.Map("/ws", HandleConnection).RequireAuthorization();
     }
 
+    /// <summary>
+    /// 处理用户连接及实时消息接收。
+    /// </summary>
     private static async Task HandleConnection(
         HttpContext context,
         CurrentUser currentUser,
@@ -73,7 +82,6 @@ public static class WebSocketEndpoints
                         var message = new WebSocketMessage<object>
                         {
                             Type = "system.pong",
-                            RequestId = request.RequestId,
                             Payload = new { }
                         };
                         
@@ -98,7 +106,6 @@ public static class WebSocketEndpoints
                                 new WebSocketMessage<string>
                                 {
                                     Type = "room.chat.error",
-                                    RequestId = request.RequestId,
                                     Payload = "聊天消息格式不正确"
                                 },
                                 heartbeatTimeout.Token);
@@ -112,7 +119,6 @@ public static class WebSocketEndpoints
                                 new WebSocketMessage<string>
                                 {
                                     Type = "room.chat.error",
-                                    RequestId = request.RequestId,
                                     Payload = "聊天消息不能为空"
                                 },
                                 heartbeatTimeout.Token);
@@ -136,7 +142,6 @@ public static class WebSocketEndpoints
                                 new WebSocketMessage<string>
                                 {
                                     Type = "room.chat.error",
-                                    RequestId = request.RequestId,
                                     Payload = "发送失败：请确认房间成员身份，消息长度应为 1～200 个字符"
                                 },
                                 heartbeatTimeout.Token);
