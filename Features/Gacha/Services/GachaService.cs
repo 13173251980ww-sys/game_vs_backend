@@ -44,7 +44,7 @@ public class GachaService
         //查找账号
         var accounts = await _db.Accounts
             .FromSqlInterpolated(
-                $"SELECT * FROM `accounts` WHERE `Id` = {accountId} FOR UPDATE")
+                $"SELECT * FROM `Accounts` WHERE `Id` = {accountId} FOR UPDATE")
             .ToListAsync();
 
         var account = accounts.SingleOrDefault();

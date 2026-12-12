@@ -24,10 +24,13 @@ public class Program
         var builder = WebApplication.CreateBuilder(args);
         
         var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+        var configuredServerVersion = builder.Configuration["Database:ServerVersion"];
 
         var timer = System.Diagnostics.Stopwatch.StartNew();
-        var serverVersion = ServerVersion.AutoDetect(connectionString);
-        Console.WriteLine($"MySQL 版本探测耗时 {timer.ElapsedMilliseconds}ms");
+        var serverVersion = string.IsNullOrWhiteSpace(configuredServerVersion)
+            ? ServerVersion.AutoDetect(connectionString)
+            : ServerVersion.Parse(configuredServerVersion);
+        Console.WriteLine($"MySQL 版本配置耗时 {timer.ElapsedMilliseconds}ms");
 
         builder.Services.AddScoped<AuditSaveChangesInterceptor>();
         builder.Services.AddDbContext<GameDbContext>((serviceProvider, options) =>
@@ -89,7 +92,10 @@ public class Program
             app.UseSwaggerUI();
         }
         
-        app.UseHttpsRedirection();
+        if (app.Configuration.GetValue("UseHttpsRedirection", true))
+        {
+            app.UseHttpsRedirection();
+        }
         
         app.UseWebSockets(new WebSocketOptions
         {

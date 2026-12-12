@@ -35,7 +35,7 @@ public class BattleService
             .BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
 
         var rooms = await _db.Rooms
-            .FromSqlInterpolated($"SELECT * FROM `rooms` WHERE `Id` = {roomId} FOR UPDATE")
+            .FromSqlInterpolated($"SELECT * FROM `Rooms` WHERE `Id` = {roomId} FOR UPDATE")
             .ToListAsync(cancellationToken);
         var room = rooms.SingleOrDefault();
 
@@ -102,7 +102,7 @@ public class BattleService
             .BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
 
         var rooms = await _db.Rooms
-            .FromSqlInterpolated($"SELECT * FROM `rooms` WHERE `Id` = {roomId} FOR UPDATE")
+            .FromSqlInterpolated($"SELECT * FROM `Rooms` WHERE `Id` = {roomId} FOR UPDATE")
             .ToListAsync(cancellationToken);
         var room = rooms.SingleOrDefault();
         if (room is null)
@@ -173,7 +173,7 @@ public class BattleService
             .BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
 
         var rooms = await _db.Rooms
-            .FromSqlInterpolated($"SELECT * FROM `rooms` WHERE `Id` = {roomId} FOR UPDATE")
+            .FromSqlInterpolated($"SELECT * FROM `Rooms` WHERE `Id` = {roomId} FOR UPDATE")
             .ToListAsync(cancellationToken);
         var room = rooms.SingleOrDefault();
 

@@ -20,7 +20,7 @@ public class AuthService
     }
 
     /// <summary>
-    /// 校验注册信息和用户名，保存密码哈希后创建账号。
+    /// 校验注册信息，创建账号并签发访问令牌。
     /// </summary>
     public async Task<ApiResponse<RegisterResponse>> RegisterAsync(RegisterRequest request)
     {
@@ -60,7 +60,8 @@ public class AuthService
         return ApiResponse<RegisterResponse>.Success(new RegisterResponse
         {
             Id = account.Id,
-            Username = account.Username
+            Username = account.Username,
+            AccessToken = _jwtTokenService.CreateToken(account)
         });
     }
 

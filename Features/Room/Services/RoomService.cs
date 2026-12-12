@@ -162,7 +162,7 @@ public class RoomService
 
         // 与加入、退出房间共用房间行锁，避免选角与退出同时修改成员记录。
         var rooms = await _db.Rooms
-            .FromSqlInterpolated($"SELECT * FROM `rooms` WHERE `Id` = {roomId} FOR UPDATE")
+            .FromSqlInterpolated($"SELECT * FROM `Rooms` WHERE `Id` = {roomId} FOR UPDATE")
             .AsNoTracking()
             .ToListAsync(cancellationToken);
         var room = rooms.SingleOrDefault();
@@ -227,7 +227,7 @@ public class RoomService
         //查询房间
         var rooms = await _db.Rooms
             .FromSqlInterpolated(
-                $"SELECT * FROM `rooms` WHERE `Id` = {roomId} FOR UPDATE")
+                $"SELECT * FROM `Rooms` WHERE `Id` = {roomId} FOR UPDATE")
             .ToListAsync();
 
         var room = rooms.SingleOrDefault();
@@ -304,7 +304,7 @@ public class RoomService
         //找到当前要退出的房间
         var rooms = await _db.Rooms
             .FromSqlInterpolated(
-                $"SELECT * FROM `rooms` WHERE `Id` = {roomId} FOR UPDATE")
+                $"SELECT * FROM `Rooms` WHERE `Id` = {roomId} FOR UPDATE")
             .ToListAsync();
 
         var room = rooms.SingleOrDefault();

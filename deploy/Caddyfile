@@ -1,0 +1,3 @@
+{$GAME_VS_SITE_ADDRESS} {
+    reverse_proxy backend:8080
+}
